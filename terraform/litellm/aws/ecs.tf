@@ -193,8 +193,10 @@ locals {
   # ECS Fargate has no ConfigMap analogue, so the YAML is uploaded to S3
   # (see aws_s3_object.proxy_config in s3.tf) and the container entrypoint
   # downloads it to /tmp/litellm-config.yaml via boto3 before exec'ing
-  # uvicorn. The S3 object's etag is embedded in the task definition so a
-  # config edit forces a new task-def revision and a rolling redeploy.
+  # uvicorn. A hash of the config content is embedded in the task definition
+  # so a config edit forces a new task-def revision and a rolling redeploy in
+  # the same apply. The S3 etag can't be used: it's only known after upload,
+  # so the task def would lag one apply behind.
   proxy_config_enabled = length(keys(var.proxy_config)) > 0
   proxy_config_path    = "/tmp/litellm-config.yaml"
 
@@ -202,7 +204,7 @@ locals {
     { name = "CONFIG_FILE_PATH", value = local.proxy_config_path },
     { name = "LITELLM_PROXY_CONFIG_S3_BUCKET", value = aws_s3_bucket.this.bucket },
     { name = "LITELLM_PROXY_CONFIG_S3_KEY", value = aws_s3_object.proxy_config[0].key },
-    { name = "LITELLM_PROXY_CONFIG_S3_ETAG", value = aws_s3_object.proxy_config[0].etag },
+    { name = "LITELLM_PROXY_CONFIG_SHA256", value = sha256(aws_s3_object.proxy_config[0].content) },
   ] : []
 
   proxy_config_fetch_cmd = "python -c \"import os, boto3; boto3.client('s3', region_name=os.environ['AWS_REGION']).download_file(os.environ['LITELLM_PROXY_CONFIG_S3_BUCKET'], os.environ['LITELLM_PROXY_CONFIG_S3_KEY'], os.environ['CONFIG_FILE_PATH'])\""

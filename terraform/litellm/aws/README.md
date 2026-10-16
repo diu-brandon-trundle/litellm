@@ -99,9 +99,9 @@ Mirrors the helm chart's `gateway.config.proxy_config`. The map is YAML-encoded
 and uploaded to S3 (`config/litellm-config.yaml` in the stack's bucket); the
 gateway and backend container entrypoints download it to
 `/tmp/litellm-config.yaml` at task start via boto3 and set `CONFIG_FILE_PATH`
-to match. The S3 object's etag is wired into the task definition, so editing
-`proxy_config` produces a new task-def revision and a rolling redeploy of both
-services.
+to match. A sha256 of the config content is wired into the task definition, so
+editing `proxy_config` produces a new task-def revision and a rolling redeploy
+of both services in the same apply.
 
 ```hcl
 proxy_config = {

@@ -1,0 +1,77 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [32m+[0m create[0m
+  [33m~[0m update in-place[0m
+
+Terraform planned the following actions, but then encountered a problem:
+
+[1m  # aws_acm_certificate.litellm[0m will be created
+[0m  [32m+[0m[0m resource "aws_acm_certificate" "litellm" {
+      [32m+[0m[0m arn                       = (known after apply)
+      [32m+[0m[0m domain_name               = "litellm.diu-service.com"
+      [32m+[0m[0m domain_validation_options = [
+          [32m+[0m[0m {
+              [32m+[0m[0m domain_name           = "litellm.diu-service.com"
+              [32m+[0m[0m resource_record_name  = (known after apply)
+              [32m+[0m[0m resource_record_type  = (known after apply)
+              [32m+[0m[0m resource_record_value = (known after apply)
+            },
+        ]
+      [32m+[0m[0m id                        = (known after apply)
+      [32m+[0m[0m key_algorithm             = (known after apply)
+      [32m+[0m[0m not_after                 = (known after apply)
+      [32m+[0m[0m not_before                = (known after apply)
+      [32m+[0m[0m pending_renewal           = (known after apply)
+      [32m+[0m[0m renewal_eligibility       = (known after apply)
+      [32m+[0m[0m renewal_summary           = (known after apply)
+      [32m+[0m[0m status                    = (known after apply)
+      [32m+[0m[0m subject_alternative_names = [
+          [32m+[0m[0m "litellm.diu-service.com",
+        ]
+      [32m+[0m[0m tags_all                  = (known after apply)
+      [32m+[0m[0m type                      = (known after apply)
+      [32m+[0m[0m validation_emails         = (known after apply)
+      [32m+[0m[0m validation_method         = "DNS"
+
+      [32m+[0m[0m options (known after apply)
+    }
+
+[1m  # aws_acm_certificate_validation.litellm[0m will be created
+[0m  [32m+[0m[0m resource "aws_acm_certificate_validation" "litellm" {
+      [32m+[0m[0m certificate_arn         = (known after apply)
+      [32m+[0m[0m id                      = (known after apply)
+      [32m+[0m[0m validation_record_fqdns = (known after apply)
+    }
+
+[1m  # aws_route53_record.litellm_cert_validation["litellm.diu-service.com"][0m will be created
+[0m  [32m+[0m[0m resource "aws_route53_record" "litellm_cert_validation" {
+      [32m+[0m[0m allow_overwrite = (known after apply)
+      [32m+[0m[0m fqdn            = (known after apply)
+      [32m+[0m[0m id              = (known after apply)
+      [32m+[0m[0m name            = (known after apply)
+      [32m+[0m[0m records         = (known after apply)
+      [32m+[0m[0m ttl             = 60
+      [32m+[0m[0m type            = (known after apply)
+      [32m+[0m[0m zone_id         = "Z0505436BLCEJ7HPOY0A"
+    }
+
+[1m  # module.litellm.aws_lb_listener.http[0m will be updated in-place
+[0m  [33m~[0m[0m resource "aws_lb_listener" "http" {
+        id                                                                  = "arn:aws:elasticloadbalancing:eu-central-1:930853316446:listener/app/diu-litellm-test/b159e5b88ba549cf/9a0ae331e784e9c7"
+        tags                                                                = {
+            "litellm:stack" = "diu-litellm-test"
+            "managed-by"    = "terraform"
+        }
+        [90m# (17 unchanged attributes hidden)[0m[0m
+
+      [33m~[0m[0m default_action {
+          [33m~[0m[0m type             = "forward" -> (known after apply)
+            [90m# (2 unchanged attributes hidden)[0m[0m
+        }
+    }
+
+[1mPlan:[0m [0m3 to add, 1 to change, 0 to destroy.
+
+Changes to Outputs:
+  [33m~[0m[0m alb_url                       = "http://diu-litellm-test-427414139.eu-central-1.elb.amazonaws.com" -> (known after apply)

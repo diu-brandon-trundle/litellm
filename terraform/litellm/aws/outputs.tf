@@ -23,6 +23,11 @@ output "task_security_group_id" {
   value       = aws_security_group.tasks.id
 }
 
+output "private_subnet_ids" {
+  description = "Private subnet IDs the stack's tasks, Aurora, and ElastiCache run in, whether module-created or passed in via `private_subnet_ids`. Useful for placing your own database or cache in the same subnets."
+  value       = local.private_subnet_ids
+}
+
 output "aurora_writer_endpoint" {
   description = "Aurora writer endpoint (cluster endpoint). Used by gateway/backend as DATABASE_HOST. Null when `create_database = false`."
   value       = one(aws_rds_cluster.this[*].endpoint)

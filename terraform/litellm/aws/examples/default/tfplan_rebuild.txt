@@ -1,0 +1,2525 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [32m+[0m create[0m
+ [36m<=[0m read (data resources)[0m
+
+Terraform will perform the following actions:
+
+[1m  # aws_db_instance.app[0m will be created
+[0m  [32m+[0m[0m resource "aws_db_instance" "app" {
+      [32m+[0m[0m address                               = (known after apply)
+      [32m+[0m[0m allocated_storage                     = 20
+      [32m+[0m[0m apply_immediately                     = true
+      [32m+[0m[0m arn                                   = (known after apply)
+      [32m+[0m[0m auto_minor_version_upgrade            = true
+      [32m+[0m[0m availability_zone                     = (known after apply)
+      [32m+[0m[0m backup_retention_period               = 1
+      [32m+[0m[0m backup_target                         = (known after apply)
+      [32m+[0m[0m backup_window                         = (known after apply)
+      [32m+[0m[0m ca_cert_identifier                    = (known after apply)
+      [32m+[0m[0m character_set_name                    = (known after apply)
+      [32m+[0m[0m copy_tags_to_snapshot                 = false
+      [32m+[0m[0m database_insights_mode                = (known after apply)
+      [32m+[0m[0m db_name                               = "litellm"
+      [32m+[0m[0m db_subnet_group_name                  = "diu-litellm-test-app-db"
+      [32m+[0m[0m dedicated_log_volume                  = false
+      [32m+[0m[0m delete_automated_backups              = true
+      [32m+[0m[0m deletion_protection                   = false
+      [32m+[0m[0m domain_fqdn                           = (known after apply)
+      [32m+[0m[0m endpoint                              = (known after apply)
+      [32m+[0m[0m engine                                = "postgres"
+      [32m+[0m[0m engine_lifecycle_support              = (known after apply)
+      [32m+[0m[0m engine_version                        = "16"
+      [32m+[0m[0m engine_version_actual                 = (known after apply)
+      [32m+[0m[0m hosted_zone_id                        = (known after apply)
+      [32m+[0m[0m id                                    = (known after apply)
+      [32m+[0m[0m identifier                            = "diu-litellm-test-app-db"
+      [32m+[0m[0m identifier_prefix                     = (known after apply)
+      [32m+[0m[0m instance_class                        = "db.t4g.small"
+      [32m+[0m[0m iops                                  = (known after apply)
+      [32m+[0m[0m kms_key_id                            = (known after apply)
+      [32m+[0m[0m latest_restorable_time                = (known after apply)
+      [32m+[0m[0m license_model                         = (known after apply)
+      [32m+[0m[0m listener_endpoint                     = (known after apply)
+      [32m+[0m[0m maintenance_window                    = (known after apply)
+      [32m+[0m[0m master_user_secret                    = (known after apply)
+      [32m+[0m[0m master_user_secret_kms_key_id         = (known after apply)
+      [32m+[0m[0m monitoring_interval                   = 0
+      [32m+[0m[0m monitoring_role_arn                   = (known after apply)
+      [32m+[0m[0m multi_az                              = false
+      [32m+[0m[0m nchar_character_set_name              = (known after apply)
+      [32m+[0m[0m network_type                          = (known after apply)
+      [32m+[0m[0m option_group_name                     = (known after apply)
+      [32m+[0m[0m parameter_group_name                  = (known after apply)
+      [32m+[0m[0m password                              = (sensitive value)
+      [32m+[0m[0m password_wo                           = (write-only attribute)
+      [32m+[0m[0m performance_insights_enabled          = false
+      [32m+[0m[0m performance_insights_kms_key_id       = (known after apply)
+      [32m+[0m[0m performance_insights_retention_period = (known after apply)
+      [32m+[0m[0m port                                  = (known after apply)
+      [32m+[0m[0m publicly_accessible                   = false
+      [32m+[0m[0m replica_mode                          = (known after apply)
+      [32m+[0m[0m replicas                              = (known after apply)
+      [32m+[0m[0m resource_id                           = (known after apply)
+      [32m+[0m[0m skip_final_snapshot                   = false
+      [32m+[0m[0m snapshot_identifier                   = (known after apply)
+      [32m+[0m[0m status                                = (known after apply)
+      [32m+[0m[0m storage_encrypted                     = true
+      [32m+[0m[0m storage_throughput                    = (known after apply)
+      [32m+[0m[0m storage_type                          = "gp3"
+      [32m+[0m[0m tags                                  = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all                              = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m timezone                              = (known after apply)
+      [32m+[0m[0m username                              = "litellm_app"
+      [32m+[0m[0m vpc_security_group_ids                = (known after apply)
+    }
+
+[1m  # aws_db_subnet_group.app[0m will be created
+[0m  [32m+[0m[0m resource "aws_db_subnet_group" "app" {
+      [32m+[0m[0m arn                     = (known after apply)
+      [32m+[0m[0m description             = "Managed by Terraform"
+      [32m+[0m[0m id                      = (known after apply)
+      [32m+[0m[0m name                    = "diu-litellm-test-app-db"
+      [32m+[0m[0m name_prefix             = (known after apply)
+      [32m+[0m[0m subnet_ids              = (known after apply)
+      [32m+[0m[0m supported_network_types = (known after apply)
+      [32m+[0m[0m tags                    = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all                = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m vpc_id                  = (known after apply)
+    }
+
+[1m  # aws_iam_role_policy.bedrock_invoke[0m will be created
+[0m  [32m+[0m[0m resource "aws_iam_role_policy" "bedrock_invoke" {
+      [32m+[0m[0m id          = (known after apply)
+      [32m+[0m[0m name        = "bedrock-invoke"
+      [32m+[0m[0m name_prefix = (known after apply)
+      [32m+[0m[0m policy      = jsonencode(
+            {
+              [32m+[0m[0m Statement = [
+                  [32m+[0m[0m {
+                      [32m+[0m[0m Action   = [
+                          [32m+[0m[0m "bedrock:InvokeModelWithResponseStream",
+                          [32m+[0m[0m "bedrock:InvokeModel",
+                        ]
+                      [32m+[0m[0m Effect   = "Allow"
+                      [32m+[0m[0m Resource = [
+                          [32m+[0m[0m "arn:aws:bedrock:eu-central-1:930853316446:inference-profile/eu.anthropic.*",
+                          [32m+[0m[0m "arn:aws:bedrock:*::foundation-model/anthropic.*",
+                        ]
+                    },
+                ]
+              [32m+[0m[0m Version   = "2012-10-17"
+            }
+        )
+      [32m+[0m[0m role        = "diu-litellm-test-task"
+    }
+
+[1m  # aws_secretsmanager_secret.app_db_credentials[0m will be created
+[0m  [32m+[0m[0m resource "aws_secretsmanager_secret" "app_db_credentials" {
+      [32m+[0m[0m arn                            = (known after apply)
+      [32m+[0m[0m description                    = "Standalone Postgres master credentials for LiteLLM (bootstrap/break-glass)."
+      [32m+[0m[0m force_overwrite_replica_secret = false
+      [32m+[0m[0m id                             = (known after apply)
+      [32m+[0m[0m name                           = "diu-litellm-test-app-db-credentials"
+      [32m+[0m[0m name_prefix                    = (known after apply)
+      [32m+[0m[0m policy                         = (known after apply)
+      [32m+[0m[0m recovery_window_in_days        = 0
+      [32m+[0m[0m tags                           = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all                       = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+
+      [32m+[0m[0m replica (known after apply)
+    }
+
+[1m  # aws_secretsmanager_secret_version.app_db_credentials[0m will be created
+[0m  [32m+[0m[0m resource "aws_secretsmanager_secret_version" "app_db_credentials" {
+      [32m+[0m[0m arn                  = (known after apply)
+      [32m+[0m[0m has_secret_string_wo = (known after apply)
+      [32m+[0m[0m id                   = (known after apply)
+      [32m+[0m[0m secret_id            = (known after apply)
+      [32m+[0m[0m secret_string        = (sensitive value)
+      [32m+[0m[0m secret_string_wo     = (write-only attribute)
+      [32m+[0m[0m version_id           = (known after apply)
+      [32m+[0m[0m version_stages       = (known after apply)
+    }
+
+[1m  # aws_security_group.app_db[0m will be created
+[0m  [32m+[0m[0m resource "aws_security_group" "app_db" {
+      [32m+[0m[0m arn                    = (known after apply)
+      [32m+[0m[0m description            = "Standalone Postgres for LiteLLM - tasks only."
+      [32m+[0m[0m egress                 = (known after apply)
+      [32m+[0m[0m id                     = (known after apply)
+      [32m+[0m[0m ingress                = [
+          [32m+[0m[0m {
+              [32m+[0m[0m cidr_blocks      = []
+              [32m+[0m[0m description      = "Postgres from ECS tasks"
+              [32m+[0m[0m from_port        = 5432
+              [32m+[0m[0m ipv6_cidr_blocks = []
+              [32m+[0m[0m prefix_list_ids  = []
+              [32m+[0m[0m protocol         = "tcp"
+              [32m+[0m[0m security_groups  = (known after apply)
+              [32m+[0m[0m self             = false
+              [32m+[0m[0m to_port          = 5432
+            },
+        ]
+      [32m+[0m[0m name                   = "diu-litellm-test-app-db"
+      [32m+[0m[0m name_prefix            = (known after apply)
+      [32m+[0m[0m owner_id               = (known after apply)
+      [32m+[0m[0m revoke_rules_on_delete = false
+      [32m+[0m[0m tags                   = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all               = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m vpc_id                 = (known after apply)
+    }
+
+[1m  # random_password.app_db[0m will be created
+[0m  [32m+[0m[0m resource "random_password" "app_db" {
+      [32m+[0m[0m bcrypt_hash = (sensitive value)
+      [32m+[0m[0m id          = (known after apply)
+      [32m+[0m[0m length      = 32
+      [32m+[0m[0m lower       = true
+      [32m+[0m[0m min_lower   = 4
+      [32m+[0m[0m min_numeric = 4
+      [32m+[0m[0m min_special = 0
+      [32m+[0m[0m min_upper   = 4
+      [32m+[0m[0m number      = true
+      [32m+[0m[0m numeric     = true
+      [32m+[0m[0m result      = (sensitive value)
+      [32m+[0m[0m special     = false
+      [32m+[0m[0m upper       = true
+    }
+
+[1m  # module.litellm.data.aws_iam_policy_document.s3_access[0m will be read during apply
+  # (config refers to values not yet known)
+[0m [36m<=[0m[0m data "aws_iam_policy_document" "s3_access" {
+      [32m+[0m[0m id            = (known after apply)
+      [32m+[0m[0m json          = (known after apply)
+      [32m+[0m[0m minified_json = (known after apply)
+
+      [32m+[0m[0m statement {
+          [32m+[0m[0m actions   = [
+              [32m+[0m[0m "s3:GetBucketLocation",
+              [32m+[0m[0m "s3:ListBucket",
+            ]
+          [32m+[0m[0m resources = [
+              [32m+[0m[0m (known after apply),
+            ]
+        }
+      [32m+[0m[0m statement {
+          [32m+[0m[0m actions   = [
+              [32m+[0m[0m "s3:AbortMultipartUpload",
+              [32m+[0m[0m "s3:DeleteObject",
+              [32m+[0m[0m "s3:GetObject",
+              [32m+[0m[0m "s3:ListMultipartUploadParts",
+              [32m+[0m[0m "s3:PutObject",
+            ]
+          [32m+[0m[0m resources = [
+              [32m+[0m[0m (known after apply),
+            ]
+        }
+    }
+
+[1m  # module.litellm.data.aws_iam_policy_document.secrets_access[0m will be read during apply
+  # (config refers to values not yet known)
+[0m [36m<=[0m[0m data "aws_iam_policy_document" "secrets_access" {
+      [32m+[0m[0m id            = (known after apply)
+      [32m+[0m[0m json          = (known after apply)
+      [32m+[0m[0m minified_json = (known after apply)
+
+      [32m+[0m[0m statement {
+          [32m+[0m[0m actions   = [
+              [32m+[0m[0m "secretsmanager:GetSecretValue",
+            ]
+          [32m+[0m[0m resources = [
+              [32m+[0m[0m (known after apply),
+              [32m+[0m[0m (known after apply),
+            ]
+        }
+    }
+
+[1m  # module.litellm.aws_appautoscaling_policy.backend_cpu[0][0m will be created
+[0m  [32m+[0m[0m resource "aws_appautoscaling_policy" "backend_cpu" {
+      [32m+[0m[0m alarm_arns         = (known after apply)
+      [32m+[0m[0m arn                = (known after apply)
+      [32m+[0m[0m id                 = (known after apply)
+      [32m+[0m[0m name               = "diu-litellm-test-backend-cpu"
+      [32m+[0m[0m policy_type        = "TargetTrackingScaling"
+      [32m+[0m[0m resource_id        = "service/diu-litellm-test/diu-litellm-test-backend"
+      [32m+[0m[0m scalable_dimension = "ecs:service:DesiredCount"
+      [32m+[0m[0m service_namespace  = "ecs"
+
+      [32m+[0m[0m target_tracking_scaling_policy_configuration {
+          [32m+[0m[0m disable_scale_in = false
+          [32m+[0m[0m target_value     = 70
+
+          [32m+[0m[0m predefined_metric_specification {
+              [32m+[0m[0m predefined_metric_type = "ECSServiceAverageCPUUtilization"
+            }
+        }
+    }
+
+[1m  # module.litellm.aws_appautoscaling_policy.gateway_cpu[0][0m will be created
+[0m  [32m+[0m[0m resource "aws_appautoscaling_policy" "gateway_cpu" {
+      [32m+[0m[0m alarm_arns         = (known after apply)
+      [32m+[0m[0m arn                = (known after apply)
+      [32m+[0m[0m id                 = (known after apply)
+      [32m+[0m[0m name               = "diu-litellm-test-gateway-cpu"
+      [32m+[0m[0m policy_type        = "TargetTrackingScaling"
+      [32m+[0m[0m resource_id        = "service/diu-litellm-test/diu-litellm-test-gateway"
+      [32m+[0m[0m scalable_dimension = "ecs:service:DesiredCount"
+      [32m+[0m[0m service_namespace  = "ecs"
+
+      [32m+[0m[0m target_tracking_scaling_policy_configuration {
+          [32m+[0m[0m disable_scale_in = false
+          [32m+[0m[0m target_value     = 70
+
+          [32m+[0m[0m predefined_metric_specification {
+              [32m+[0m[0m predefined_metric_type = "ECSServiceAverageCPUUtilization"
+            }
+        }
+    }
+
+[1m  # module.litellm.aws_appautoscaling_policy.gateway_memory[0][0m will be created
+[0m  [32m+[0m[0m resource "aws_appautoscaling_policy" "gateway_memory" {
+      [32m+[0m[0m alarm_arns         = (known after apply)
+      [32m+[0m[0m arn                = (known after apply)
+      [32m+[0m[0m id                 = (known after apply)
+      [32m+[0m[0m name               = "diu-litellm-test-gateway-memory"
+      [32m+[0m[0m policy_type        = "TargetTrackingScaling"
+      [32m+[0m[0m resource_id        = "service/diu-litellm-test/diu-litellm-test-gateway"
+      [32m+[0m[0m scalable_dimension = "ecs:service:DesiredCount"
+      [32m+[0m[0m service_namespace  = "ecs"
+
+      [32m+[0m[0m target_tracking_scaling_policy_configuration {
+          [32m+[0m[0m disable_scale_in = false
+          [32m+[0m[0m target_value     = 80
+
+          [32m+[0m[0m predefined_metric_specification {
+              [32m+[0m[0m predefined_metric_type = "ECSServiceAverageMemoryUtilization"
+            }
+        }
+    }
+
+[1m  # module.litellm.aws_appautoscaling_target.backend[0][0m will be created
+[0m  [32m+[0m[0m resource "aws_appautoscaling_target" "backend" {
+      [32m+[0m[0m arn                = (known after apply)
+      [32m+[0m[0m id                 = (known after apply)
+      [32m+[0m[0m max_capacity       = 4
+      [32m+[0m[0m min_capacity       = 1
+      [32m+[0m[0m resource_id        = "service/diu-litellm-test/diu-litellm-test-backend"
+      [32m+[0m[0m role_arn           = (known after apply)
+      [32m+[0m[0m scalable_dimension = "ecs:service:DesiredCount"
+      [32m+[0m[0m service_namespace  = "ecs"
+      [32m+[0m[0m tags_all           = (known after apply)
+
+      [32m+[0m[0m suspended_state (known after apply)
+    }
+
+[1m  # module.litellm.aws_appautoscaling_target.gateway[0][0m will be created
+[0m  [32m+[0m[0m resource "aws_appautoscaling_target" "gateway" {
+      [32m+[0m[0m arn                = (known after apply)
+      [32m+[0m[0m id                 = (known after apply)
+      [32m+[0m[0m max_capacity       = 10
+      [32m+[0m[0m min_capacity       = 1
+      [32m+[0m[0m resource_id        = "service/diu-litellm-test/diu-litellm-test-gateway"
+      [32m+[0m[0m role_arn           = (known after apply)
+      [32m+[0m[0m scalable_dimension = "ecs:service:DesiredCount"
+      [32m+[0m[0m service_namespace  = "ecs"
+      [32m+[0m[0m tags_all           = (known after apply)
+
+      [32m+[0m[0m suspended_state (known after apply)
+    }
+
+[1m  # module.litellm.aws_cloudwatch_log_group.backend[0m will be created
+[0m  [32m+[0m[0m resource "aws_cloudwatch_log_group" "backend" {
+      [32m+[0m[0m arn               = (known after apply)
+      [32m+[0m[0m id                = (known after apply)
+      [32m+[0m[0m log_group_class   = (known after apply)
+      [32m+[0m[0m name              = "/ecs/diu-litellm-test/backend"
+      [32m+[0m[0m name_prefix       = (known after apply)
+      [32m+[0m[0m retention_in_days = 30
+      [32m+[0m[0m skip_destroy      = false
+      [32m+[0m[0m tags              = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all          = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+    }
+
+[1m  # module.litellm.aws_cloudwatch_log_group.gateway[0m will be created
+[0m  [32m+[0m[0m resource "aws_cloudwatch_log_group" "gateway" {
+      [32m+[0m[0m arn               = (known after apply)
+      [32m+[0m[0m id                = (known after apply)
+      [32m+[0m[0m log_group_class   = (known after apply)
+      [32m+[0m[0m name              = "/ecs/diu-litellm-test/gateway"
+      [32m+[0m[0m name_prefix       = (known after apply)
+      [32m+[0m[0m retention_in_days = 30
+      [32m+[0m[0m skip_destroy      = false
+      [32m+[0m[0m tags              = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all          = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+    }
+
+[1m  # module.litellm.aws_cloudwatch_log_group.migrations[0][0m will be created
+[0m  [32m+[0m[0m resource "aws_cloudwatch_log_group" "migrations" {
+      [32m+[0m[0m arn               = (known after apply)
+      [32m+[0m[0m id                = (known after apply)
+      [32m+[0m[0m log_group_class   = (known after apply)
+      [32m+[0m[0m name              = "/ecs/diu-litellm-test/migrations"
+      [32m+[0m[0m name_prefix       = (known after apply)
+      [32m+[0m[0m retention_in_days = 30
+      [32m+[0m[0m skip_destroy      = false
+      [32m+[0m[0m tags              = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all          = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+    }
+
+[1m  # module.litellm.aws_cloudwatch_log_group.ui[0m will be created
+[0m  [32m+[0m[0m resource "aws_cloudwatch_log_group" "ui" {
+      [32m+[0m[0m arn               = (known after apply)
+      [32m+[0m[0m id                = (known after apply)
+      [32m+[0m[0m log_group_class   = (known after apply)
+      [32m+[0m[0m name              = "/ecs/diu-litellm-test/ui"
+      [32m+[0m[0m name_prefix       = (known after apply)
+      [32m+[0m[0m retention_in_days = 30
+      [32m+[0m[0m skip_destroy      = false
+      [32m+[0m[0m tags              = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all          = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+    }
+
+[1m  # module.litellm.aws_ecs_cluster.this[0m will be created
+[0m  [32m+[0m[0m resource "aws_ecs_cluster" "this" {
+      [32m+[0m[0m arn      = (known after apply)
+      [32m+[0m[0m id       = (known after apply)
+      [32m+[0m[0m name     = "diu-litellm-test"
+      [32m+[0m[0m tags     = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+
+      [32m+[0m[0m setting {
+          [32m+[0m[0m name  = "containerInsights"
+          [32m+[0m[0m value = "enabled"
+        }
+    }
+
+[1m  # module.litellm.aws_ecs_service.backend[0m will be created
+[0m  [32m+[0m[0m resource "aws_ecs_service" "backend" {
+      [32m+[0m[0m availability_zone_rebalancing      = "DISABLED"
+      [32m+[0m[0m cluster                            = (known after apply)
+      [32m+[0m[0m deployment_maximum_percent         = 200
+      [32m+[0m[0m deployment_minimum_healthy_percent = 50
+      [32m+[0m[0m desired_count                      = 1
+      [32m+[0m[0m enable_ecs_managed_tags            = false
+      [32m+[0m[0m enable_execute_command             = false
+      [32m+[0m[0m iam_role                           = (known after apply)
+      [32m+[0m[0m id                                 = (known after apply)
+      [32m+[0m[0m launch_type                        = "FARGATE"
+      [32m+[0m[0m name                               = "diu-litellm-test-backend"
+      [32m+[0m[0m platform_version                   = (known after apply)
+      [32m+[0m[0m scheduling_strategy                = "REPLICA"
+      [32m+[0m[0m tags                               = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all                           = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m task_definition                    = (known after apply)
+      [32m+[0m[0m triggers                           = (known after apply)
+      [32m+[0m[0m wait_for_steady_state              = false
+
+      [32m+[0m[0m load_balancer {
+          [32m+[0m[0m container_name   = "backend"
+          [32m+[0m[0m container_port   = 4001
+          [32m+[0m[0m target_group_arn = (known after apply)
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+
+      [32m+[0m[0m network_configuration {
+          [32m+[0m[0m assign_public_ip = false
+          [32m+[0m[0m security_groups  = (known after apply)
+          [32m+[0m[0m subnets          = (known after apply)
+        }
+    }
+
+[1m  # module.litellm.aws_ecs_service.gateway[0m will be created
+[0m  [32m+[0m[0m resource "aws_ecs_service" "gateway" {
+      [32m+[0m[0m availability_zone_rebalancing      = "DISABLED"
+      [32m+[0m[0m cluster                            = (known after apply)
+      [32m+[0m[0m deployment_maximum_percent         = 200
+      [32m+[0m[0m deployment_minimum_healthy_percent = 50
+      [32m+[0m[0m desired_count                      = 2
+      [32m+[0m[0m enable_ecs_managed_tags            = false
+      [32m+[0m[0m enable_execute_command             = false
+      [32m+[0m[0m iam_role                           = (known after apply)
+      [32m+[0m[0m id                                 = (known after apply)
+      [32m+[0m[0m launch_type                        = "FARGATE"
+      [32m+[0m[0m name                               = "diu-litellm-test-gateway"
+      [32m+[0m[0m platform_version                   = (known after apply)
+      [32m+[0m[0m scheduling_strategy                = "REPLICA"
+      [32m+[0m[0m tags                               = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all                           = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m task_definition                    = (known after apply)
+      [32m+[0m[0m triggers                           = (known after apply)
+      [32m+[0m[0m wait_for_steady_state              = false
+
+      [32m+[0m[0m load_balancer {
+          [32m+[0m[0m container_name   = "gateway"
+          [32m+[0m[0m container_port   = 4000
+          [32m+[0m[0m target_group_arn = (known after apply)
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+
+      [32m+[0m[0m network_configuration {
+          [32m+[0m[0m assign_public_ip = false
+          [32m+[0m[0m security_groups  = (known after apply)
+          [32m+[0m[0m subnets          = (known after apply)
+        }
+    }
+
+[1m  # module.litellm.aws_ecs_service.ui[0m will be created
+[0m  [32m+[0m[0m resource "aws_ecs_service" "ui" {
+      [32m+[0m[0m availability_zone_rebalancing      = "DISABLED"
+      [32m+[0m[0m cluster                            = (known after apply)
+      [32m+[0m[0m deployment_maximum_percent         = 200
+      [32m+[0m[0m deployment_minimum_healthy_percent = 50
+      [32m+[0m[0m desired_count                      = 1
+      [32m+[0m[0m enable_ecs_managed_tags            = false
+      [32m+[0m[0m enable_execute_command             = false
+      [32m+[0m[0m iam_role                           = (known after apply)
+      [32m+[0m[0m id                                 = (known after apply)
+      [32m+[0m[0m launch_type                        = "FARGATE"
+      [32m+[0m[0m name                               = "diu-litellm-test-ui"
+      [32m+[0m[0m platform_version                   = (known after apply)
+      [32m+[0m[0m scheduling_strategy                = "REPLICA"
+      [32m+[0m[0m tags                               = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all                           = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m task_definition                    = (known after apply)
+      [32m+[0m[0m triggers                           = (known after apply)
+      [32m+[0m[0m wait_for_steady_state              = false
+
+      [32m+[0m[0m load_balancer {
+          [32m+[0m[0m container_name   = "ui"
+          [32m+[0m[0m container_port   = 3000
+          [32m+[0m[0m target_group_arn = (known after apply)
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+
+      [32m+[0m[0m network_configuration {
+          [32m+[0m[0m assign_public_ip = false
+          [32m+[0m[0m security_groups  = (known after apply)
+          [32m+[0m[0m subnets          = (known after apply)
+        }
+    }
+
+[1m  # module.litellm.aws_ecs_task_definition.backend[0m will be created
+[0m  [32m+[0m[0m resource "aws_ecs_task_definition" "backend" {
+      [32m+[0m[0m arn                      = (known after apply)
+      [32m+[0m[0m arn_without_revision     = (known after apply)
+      [32m+[0m[0m container_definitions    = (sensitive value)
+      [32m+[0m[0m cpu                      = "512"
+      [32m+[0m[0m enable_fault_injection   = (known after apply)
+      [32m+[0m[0m execution_role_arn       = (known after apply)
+      [32m+[0m[0m family                   = "diu-litellm-test-backend"
+      [32m+[0m[0m id                       = (known after apply)
+      [32m+[0m[0m memory                   = "4096"
+      [32m+[0m[0m network_mode             = "awsvpc"
+      [32m+[0m[0m requires_compatibilities = [
+          [32m+[0m[0m "FARGATE",
+        ]
+      [32m+[0m[0m revision                 = (known after apply)
+      [32m+[0m[0m skip_destroy             = false
+      [32m+[0m[0m tags                     = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all                 = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m task_role_arn            = (known after apply)
+      [32m+[0m[0m track_latest             = false
+    }
+
+[1m  # module.litellm.aws_ecs_task_definition.gateway[0m will be created
+[0m  [32m+[0m[0m resource "aws_ecs_task_definition" "gateway" {
+      [32m+[0m[0m arn                      = (known after apply)
+      [32m+[0m[0m arn_without_revision     = (known after apply)
+      [32m+[0m[0m container_definitions    = (sensitive value)
+      [32m+[0m[0m cpu                      = "512"
+      [32m+[0m[0m enable_fault_injection   = (known after apply)
+      [32m+[0m[0m execution_role_arn       = (known after apply)
+      [32m+[0m[0m family                   = "diu-litellm-test-gateway"
+      [32m+[0m[0m id                       = (known after apply)
+      [32m+[0m[0m memory                   = "2048"
+      [32m+[0m[0m network_mode             = "awsvpc"
+      [32m+[0m[0m requires_compatibilities = [
+          [32m+[0m[0m "FARGATE",
+        ]
+      [32m+[0m[0m revision                 = (known after apply)
+      [32m+[0m[0m skip_destroy             = false
+      [32m+[0m[0m tags                     = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all                 = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m task_role_arn            = (known after apply)
+      [32m+[0m[0m track_latest             = false
+    }
+
+[1m  # module.litellm.aws_ecs_task_definition.migrations[0][0m will be created
+[0m  [32m+[0m[0m resource "aws_ecs_task_definition" "migrations" {
+      [32m+[0m[0m arn                      = (known after apply)
+      [32m+[0m[0m arn_without_revision     = (known after apply)
+      [32m+[0m[0m container_definitions    = (known after apply)
+      [32m+[0m[0m cpu                      = "512"
+      [32m+[0m[0m enable_fault_injection   = (known after apply)
+      [32m+[0m[0m execution_role_arn       = (known after apply)
+      [32m+[0m[0m family                   = "diu-litellm-test-migrations"
+      [32m+[0m[0m id                       = (known after apply)
+      [32m+[0m[0m memory                   = "4096"
+      [32m+[0m[0m network_mode             = "awsvpc"
+      [32m+[0m[0m requires_compatibilities = [
+          [32m+[0m[0m "FARGATE",
+        ]
+      [32m+[0m[0m revision                 = (known after apply)
+      [32m+[0m[0m skip_destroy             = false
+      [32m+[0m[0m tags                     = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all                 = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m task_role_arn            = (known after apply)
+      [32m+[0m[0m track_latest             = false
+    }
+
+[1m  # module.litellm.aws_ecs_task_definition.ui[0m will be created
+[0m  [32m+[0m[0m resource "aws_ecs_task_definition" "ui" {
+      [32m+[0m[0m arn                      = (known after apply)
+      [32m+[0m[0m arn_without_revision     = (known after apply)
+      [32m+[0m[0m container_definitions    = jsonencode(
+            [
+              [32m+[0m[0m {
+                  [32m+[0m[0m essential        = true
+                  [32m+[0m[0m image            = "ghcr.io/berriai/litellm-ui:v1.86.0-dev"
+                  [32m+[0m[0m logConfiguration = {
+                      [32m+[0m[0m logDriver = "awslogs"
+                      [32m+[0m[0m options   = {
+                          [32m+[0m[0m awslogs-group         = "/ecs/diu-litellm-test/ui"
+                          [32m+[0m[0m awslogs-region        = "eu-central-1"
+                          [32m+[0m[0m awslogs-stream-prefix = "ui"
+                        }
+                    }
+                  [32m+[0m[0m name             = "ui"
+                  [32m+[0m[0m portMappings     = [
+                      [32m+[0m[0m {
+                          [32m+[0m[0m containerPort = 3000
+                          [32m+[0m[0m protocol      = "tcp"
+                        },
+                    ]
+                },
+            ]
+        )
+      [32m+[0m[0m cpu                      = "256"
+      [32m+[0m[0m enable_fault_injection   = (known after apply)
+      [32m+[0m[0m execution_role_arn       = (known after apply)
+      [32m+[0m[0m family                   = "diu-litellm-test-ui"
+      [32m+[0m[0m id                       = (known after apply)
+      [32m+[0m[0m memory                   = "512"
+      [32m+[0m[0m network_mode             = "awsvpc"
+      [32m+[0m[0m requires_compatibilities = [
+          [32m+[0m[0m "FARGATE",
+        ]
+      [32m+[0m[0m revision                 = (known after apply)
+      [32m+[0m[0m skip_destroy             = false
+      [32m+[0m[0m tags                     = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all                 = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m task_role_arn            = (known after apply)
+      [32m+[0m[0m track_latest             = false
+    }
+
+[1m  # module.litellm.aws_eip.nat[0][0m will be created
+[0m  [32m+[0m[0m resource "aws_eip" "nat" {
+      [32m+[0m[0m allocation_id        = (known after apply)
+      [32m+[0m[0m arn                  = (known after apply)
+      [32m+[0m[0m association_id       = (known after apply)
+      [32m+[0m[0m carrier_ip           = (known after apply)
+      [32m+[0m[0m customer_owned_ip    = (known after apply)
+      [32m+[0m[0m domain               = "vpc"
+      [32m+[0m[0m id                   = (known after apply)
+      [32m+[0m[0m instance             = (known after apply)
+      [32m+[0m[0m ipam_pool_id         = (known after apply)
+      [32m+[0m[0m network_border_group = (known after apply)
+      [32m+[0m[0m network_interface    = (known after apply)
+      [32m+[0m[0m private_dns          = (known after apply)
+      [32m+[0m[0m private_ip           = (known after apply)
+      [32m+[0m[0m ptr_record           = (known after apply)
+      [32m+[0m[0m public_dns           = (known after apply)
+      [32m+[0m[0m public_ip            = (known after apply)
+      [32m+[0m[0m public_ipv4_pool     = (known after apply)
+      [32m+[0m[0m tags                 = {
+          [32m+[0m[0m "Name"          = "diu-litellm-test-nat"
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all             = {
+          [32m+[0m[0m "Name"          = "diu-litellm-test-nat"
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m vpc                  = (known after apply)
+    }
+
+[1m  # module.litellm.aws_elasticache_replication_group.this[0][0m will be created
+[0m  [32m+[0m[0m resource "aws_elasticache_replication_group" "this" {
+      [32m+[0m[0m apply_immediately              = true
+      [32m+[0m[0m arn                            = (known after apply)
+      [32m+[0m[0m at_rest_encryption_enabled     = "true"
+      [32m+[0m[0m auth_token_update_strategy     = "ROTATE"
+      [32m+[0m[0m auto_minor_version_upgrade     = (known after apply)
+      [32m+[0m[0m automatic_failover_enabled     = false
+      [32m+[0m[0m cluster_enabled                = (known after apply)
+      [32m+[0m[0m cluster_mode                   = (known after apply)
+      [32m+[0m[0m configuration_endpoint_address = (known after apply)
+      [32m+[0m[0m data_tiering_enabled           = (known after apply)
+      [32m+[0m[0m description                    = "LiteLLM ElastiCache Redis"
+      [32m+[0m[0m engine                         = "redis"
+      [32m+[0m[0m engine_version                 = "7.1"
+      [32m+[0m[0m engine_version_actual          = (known after apply)
+      [32m+[0m[0m global_replication_group_id    = (known after apply)
+      [32m+[0m[0m id                             = (known after apply)
+      [32m+[0m[0m ip_discovery                   = (known after apply)
+      [32m+[0m[0m maintenance_window             = (known after apply)
+      [32m+[0m[0m member_clusters                = (known after apply)
+      [32m+[0m[0m multi_az_enabled               = false
+      [32m+[0m[0m network_type                   = (known after apply)
+      [32m+[0m[0m node_type                      = "cache.t4g.small"
+      [32m+[0m[0m num_cache_clusters             = 1
+      [32m+[0m[0m num_node_groups                = (known after apply)
+      [32m+[0m[0m parameter_group_name           = "default.redis7"
+      [32m+[0m[0m port                           = 6379
+      [32m+[0m[0m primary_endpoint_address       = (known after apply)
+      [32m+[0m[0m reader_endpoint_address        = (known after apply)
+      [32m+[0m[0m replicas_per_node_group        = (known after apply)
+      [32m+[0m[0m replication_group_id           = "diu-litellm-test-redis"
+      [32m+[0m[0m security_group_ids             = (known after apply)
+      [32m+[0m[0m security_group_names           = (known after apply)
+      [32m+[0m[0m snapshot_window                = (known after apply)
+      [32m+[0m[0m subnet_group_name              = "diu-litellm-test-redis"
+      [32m+[0m[0m tags                           = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all                       = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m transit_encryption_enabled     = true
+      [32m+[0m[0m transit_encryption_mode        = (known after apply)
+    }
+
+[1m  # module.litellm.aws_elasticache_subnet_group.this[0][0m will be created
+[0m  [32m+[0m[0m resource "aws_elasticache_subnet_group" "this" {
+      [32m+[0m[0m arn         = (known after apply)
+      [32m+[0m[0m description = "Managed by Terraform"
+      [32m+[0m[0m id          = (known after apply)
+      [32m+[0m[0m name        = "diu-litellm-test-redis"
+      [32m+[0m[0m subnet_ids  = (known after apply)
+      [32m+[0m[0m tags        = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all    = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m vpc_id      = (known after apply)
+    }
+
+[1m  # module.litellm.aws_iam_policy.s3_access[0m will be created
+[0m  [32m+[0m[0m resource "aws_iam_policy" "s3_access" {
+      [32m+[0m[0m arn              = (known after apply)
+      [32m+[0m[0m attachment_count = (known after apply)
+      [32m+[0m[0m id               = (known after apply)
+      [32m+[0m[0m name             = "diu-litellm-test-s3-access"
+      [32m+[0m[0m name_prefix      = (known after apply)
+      [32m+[0m[0m path             = "/"
+      [32m+[0m[0m policy           = (known after apply)
+      [32m+[0m[0m policy_id        = (known after apply)
+      [32m+[0m[0m tags             = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all         = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+    }
+
+[1m  # module.litellm.aws_iam_policy.secrets_access[0m will be created
+[0m  [32m+[0m[0m resource "aws_iam_policy" "secrets_access" {
+      [32m+[0m[0m arn              = (known after apply)
+      [32m+[0m[0m attachment_count = (known after apply)
+      [32m+[0m[0m id               = (known after apply)
+      [32m+[0m[0m name             = "diu-litellm-test-secrets-access"
+      [32m+[0m[0m name_prefix      = (known after apply)
+      [32m+[0m[0m path             = "/"
+      [32m+[0m[0m policy           = (known after apply)
+      [32m+[0m[0m policy_id        = (known after apply)
+      [32m+[0m[0m tags             = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all         = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+    }
+
+[1m  # module.litellm.aws_iam_role.task[0m will be created
+[0m  [32m+[0m[0m resource "aws_iam_role" "task" {
+      [32m+[0m[0m arn                   = (known after apply)
+      [32m+[0m[0m assume_role_policy    = jsonencode(
+            {
+              [32m+[0m[0m Statement = [
+                  [32m+[0m[0m {
+                      [32m+[0m[0m Action    = "sts:AssumeRole"
+                      [32m+[0m[0m Effect    = "Allow"
+                      [32m+[0m[0m Principal = {
+                          [32m+[0m[0m Service = "ecs-tasks.amazonaws.com"
+                        }
+                    },
+                ]
+              [32m+[0m[0m Version   = "2012-10-17"
+            }
+        )
+      [32m+[0m[0m create_date           = (known after apply)
+      [32m+[0m[0m force_detach_policies = false
+      [32m+[0m[0m id                    = (known after apply)
+      [32m+[0m[0m managed_policy_arns   = (known after apply)
+      [32m+[0m[0m max_session_duration  = 3600
+      [32m+[0m[0m name                  = "diu-litellm-test-task"
+      [32m+[0m[0m name_prefix           = (known after apply)
+      [32m+[0m[0m path                  = "/"
+      [32m+[0m[0m tags                  = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all              = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m unique_id             = (known after apply)
+
+      [32m+[0m[0m inline_policy (known after apply)
+    }
+
+[1m  # module.litellm.aws_iam_role.task_execution[0m will be created
+[0m  [32m+[0m[0m resource "aws_iam_role" "task_execution" {
+      [32m+[0m[0m arn                   = (known after apply)
+      [32m+[0m[0m assume_role_policy    = jsonencode(
+            {
+              [32m+[0m[0m Statement = [
+                  [32m+[0m[0m {
+                      [32m+[0m[0m Action    = "sts:AssumeRole"
+                      [32m+[0m[0m Effect    = "Allow"
+                      [32m+[0m[0m Principal = {
+                          [32m+[0m[0m Service = "ecs-tasks.amazonaws.com"
+                        }
+                    },
+                ]
+              [32m+[0m[0m Version   = "2012-10-17"
+            }
+        )
+      [32m+[0m[0m create_date           = (known after apply)
+      [32m+[0m[0m force_detach_policies = false
+      [32m+[0m[0m id                    = (known after apply)
+      [32m+[0m[0m managed_policy_arns   = (known after apply)
+      [32m+[0m[0m max_session_duration  = 3600
+      [32m+[0m[0m name                  = "diu-litellm-test-task-execution"
+      [32m+[0m[0m name_prefix           = (known after apply)
+      [32m+[0m[0m path                  = "/"
+      [32m+[0m[0m tags                  = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all              = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m unique_id             = (known after apply)
+
+      [32m+[0m[0m inline_policy (known after apply)
+    }
+
+[1m  # module.litellm.aws_iam_role.ui_task[0m will be created
+[0m  [32m+[0m[0m resource "aws_iam_role" "ui_task" {
+      [32m+[0m[0m arn                   = (known after apply)
+      [32m+[0m[0m assume_role_policy    = jsonencode(
+            {
+              [32m+[0m[0m Statement = [
+                  [32m+[0m[0m {
+                      [32m+[0m[0m Action    = "sts:AssumeRole"
+                      [32m+[0m[0m Effect    = "Allow"
+                      [32m+[0m[0m Principal = {
+                          [32m+[0m[0m Service = "ecs-tasks.amazonaws.com"
+                        }
+                    },
+                ]
+              [32m+[0m[0m Version   = "2012-10-17"
+            }
+        )
+      [32m+[0m[0m create_date           = (known after apply)
+      [32m+[0m[0m force_detach_policies = false
+      [32m+[0m[0m id                    = (known after apply)
+      [32m+[0m[0m managed_policy_arns   = (known after apply)
+      [32m+[0m[0m max_session_duration  = 3600
+      [32m+[0m[0m name                  = "diu-litellm-test-ui-task"
+      [32m+[0m[0m name_prefix           = (known after apply)
+      [32m+[0m[0m path                  = "/"
+      [32m+[0m[0m tags                  = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all              = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m unique_id             = (known after apply)
+
+      [32m+[0m[0m inline_policy (known after apply)
+    }
+
+[1m  # module.litellm.aws_iam_role_policy_attachment.task_execution[0m will be created
+[0m  [32m+[0m[0m resource "aws_iam_role_policy_attachment" "task_execution" {
+      [32m+[0m[0m id         = (known after apply)
+      [32m+[0m[0m policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
+      [32m+[0m[0m role       = "diu-litellm-test-task-execution"
+    }
+
+[1m  # module.litellm.aws_iam_role_policy_attachment.task_execution_secrets[0m will be created
+[0m  [32m+[0m[0m resource "aws_iam_role_policy_attachment" "task_execution_secrets" {
+      [32m+[0m[0m id         = (known after apply)
+      [32m+[0m[0m policy_arn = (known after apply)
+      [32m+[0m[0m role       = "diu-litellm-test-task-execution"
+    }
+
+[1m  # module.litellm.aws_iam_role_policy_attachment.task_s3_access[0m will be created
+[0m  [32m+[0m[0m resource "aws_iam_role_policy_attachment" "task_s3_access" {
+      [32m+[0m[0m id         = (known after apply)
+      [32m+[0m[0m policy_arn = (known after apply)
+      [32m+[0m[0m role       = "diu-litellm-test-task"
+    }
+
+[1m  # module.litellm.aws_internet_gateway.this[0][0m will be created
+[0m  [32m+[0m[0m resource "aws_internet_gateway" "this" {
+      [32m+[0m[0m arn      = (known after apply)
+      [32m+[0m[0m id       = (known after apply)
+      [32m+[0m[0m owner_id = (known after apply)
+      [32m+[0m[0m tags     = {
+          [32m+[0m[0m "Name"          = "diu-litellm-test"
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all = {
+          [32m+[0m[0m "Name"          = "diu-litellm-test"
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m vpc_id   = (known after apply)
+    }
+
+[1m  # module.litellm.aws_lb.this[0m will be created
+[0m  [32m+[0m[0m resource "aws_lb" "this" {
+      [32m+[0m[0m arn                                                          = (known after apply)
+      [32m+[0m[0m arn_suffix                                                   = (known after apply)
+      [32m+[0m[0m client_keep_alive                                            = 3600
+      [32m+[0m[0m desync_mitigation_mode                                       = "defensive"
+      [32m+[0m[0m dns_name                                                     = (known after apply)
+      [32m+[0m[0m drop_invalid_header_fields                                   = false
+      [32m+[0m[0m enable_deletion_protection                                   = false
+      [32m+[0m[0m enable_http2                                                 = true
+      [32m+[0m[0m enable_tls_version_and_cipher_suite_headers                  = false
+      [32m+[0m[0m enable_waf_fail_open                                         = false
+      [32m+[0m[0m enable_xff_client_port                                       = false
+      [32m+[0m[0m enable_zonal_shift                                           = false
+      [32m+[0m[0m enforce_security_group_inbound_rules_on_private_link_traffic = (known after apply)
+      [32m+[0m[0m id                                                           = (known after apply)
+      [32m+[0m[0m idle_timeout                                                 = 120
+      [32m+[0m[0m internal                                                     = false
+      [32m+[0m[0m ip_address_type                                              = (known after apply)
+      [32m+[0m[0m load_balancer_type                                           = "application"
+      [32m+[0m[0m name                                                         = "diu-litellm-test"
+      [32m+[0m[0m name_prefix                                                  = (known after apply)
+      [32m+[0m[0m preserve_host_header                                         = false
+      [32m+[0m[0m security_groups                                              = (known after apply)
+      [32m+[0m[0m subnets                                                      = (known after apply)
+      [32m+[0m[0m tags                                                         = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all                                                     = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m vpc_id                                                       = (known after apply)
+      [32m+[0m[0m xff_header_processing_mode                                   = "append"
+      [32m+[0m[0m zone_id                                                      = (known after apply)
+
+      [32m+[0m[0m subnet_mapping (known after apply)
+    }
+
+[1m  # module.litellm.aws_lb_listener.http[0m will be created
+[0m  [32m+[0m[0m resource "aws_lb_listener" "http" {
+      [32m+[0m[0m arn                                                                   = (known after apply)
+      [32m+[0m[0m id                                                                    = (known after apply)
+      [32m+[0m[0m load_balancer_arn                                                     = (known after apply)
+      [32m+[0m[0m port                                                                  = 80
+      [32m+[0m[0m protocol                                                              = "HTTP"
+      [32m+[0m[0m routing_http_request_x_amzn_mtls_clientcert_header_name               = (known after apply)
+      [32m+[0m[0m routing_http_request_x_amzn_mtls_clientcert_issuer_header_name        = (known after apply)
+      [32m+[0m[0m routing_http_request_x_amzn_mtls_clientcert_leaf_header_name          = (known after apply)
+      [32m+[0m[0m routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name = (known after apply)
+      [32m+[0m[0m routing_http_request_x_amzn_mtls_clientcert_subject_header_name       = (known after apply)
+      [32m+[0m[0m routing_http_request_x_amzn_mtls_clientcert_validity_header_name      = (known after apply)
+      [32m+[0m[0m routing_http_request_x_amzn_tls_cipher_suite_header_name              = (known after apply)
+      [32m+[0m[0m routing_http_request_x_amzn_tls_version_header_name                   = (known after apply)
+      [32m+[0m[0m routing_http_response_access_control_allow_credentials_header_value   = (known after apply)
+      [32m+[0m[0m routing_http_response_access_control_allow_headers_header_value       = (known after apply)
+      [32m+[0m[0m routing_http_response_access_control_allow_methods_header_value       = (known after apply)
+      [32m+[0m[0m routing_http_response_access_control_allow_origin_header_value        = (known after apply)
+      [32m+[0m[0m routing_http_response_access_control_expose_headers_header_value      = (known after apply)
+      [32m+[0m[0m routing_http_response_access_control_max_age_header_value             = (known after apply)
+      [32m+[0m[0m routing_http_response_content_security_policy_header_value            = (known after apply)
+      [32m+[0m[0m routing_http_response_server_enabled                                  = (known after apply)
+      [32m+[0m[0m routing_http_response_strict_transport_security_header_value          = (known after apply)
+      [32m+[0m[0m routing_http_response_x_content_type_options_header_value             = (known after apply)
+      [32m+[0m[0m routing_http_response_x_frame_options_header_value                    = (known after apply)
+      [32m+[0m[0m ssl_policy                                                            = (known after apply)
+      [32m+[0m[0m tags                                                                  = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all                                                              = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tcp_idle_timeout_seconds                                              = (known after apply)
+
+      [32m+[0m[0m default_action {
+          [32m+[0m[0m order            = (known after apply)
+          [32m+[0m[0m target_group_arn = (known after apply)
+          [32m+[0m[0m type             = "forward"
+        }
+
+      [32m+[0m[0m mutual_authentication (known after apply)
+    }
+
+[1m  # module.litellm.aws_lb_listener_rule.gateway["0"][0m will be created
+[0m  [32m+[0m[0m resource "aws_lb_listener_rule" "gateway" {
+      [32m+[0m[0m arn          = (known after apply)
+      [32m+[0m[0m id           = (known after apply)
+      [32m+[0m[0m listener_arn = (known after apply)
+      [32m+[0m[0m priority     = 100
+      [32m+[0m[0m tags         = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all     = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+
+      [32m+[0m[0m action {
+          [32m+[0m[0m order            = (known after apply)
+          [32m+[0m[0m target_group_arn = (known after apply)
+          [32m+[0m[0m type             = "forward"
+        }
+
+      [32m+[0m[0m condition {
+          [32m+[0m[0m path_pattern {
+              [32m+[0m[0m values = [
+                  [32m+[0m[0m "/chat/*",
+                  [32m+[0m[0m "/completions*",
+                  [32m+[0m[0m "/v1/chat/*",
+                  [32m+[0m[0m "/v1/completions*",
+                  [32m+[0m[0m "/v1/embeddings*",
+                ]
+            }
+        }
+    }
+
+[1m  # module.litellm.aws_lb_listener_rule.gateway["1"][0m will be created
+[0m  [32m+[0m[0m resource "aws_lb_listener_rule" "gateway" {
+      [32m+[0m[0m arn          = (known after apply)
+      [32m+[0m[0m id           = (known after apply)
+      [32m+[0m[0m listener_arn = (known after apply)
+      [32m+[0m[0m priority     = 101
+      [32m+[0m[0m tags         = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all     = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+
+      [32m+[0m[0m action {
+          [32m+[0m[0m order            = (known after apply)
+          [32m+[0m[0m target_group_arn = (known after apply)
+          [32m+[0m[0m type             = "forward"
+        }
+
+      [32m+[0m[0m condition {
+          [32m+[0m[0m path_pattern {
+              [32m+[0m[0m values = [
+                  [32m+[0m[0m "/audio/*",
+                  [32m+[0m[0m "/embeddings*",
+                  [32m+[0m[0m "/moderations*",
+                  [32m+[0m[0m "/v1/audio/*",
+                  [32m+[0m[0m "/v1/moderations*",
+                ]
+            }
+        }
+    }
+
+[1m  # module.litellm.aws_lb_listener_rule.gateway["10"][0m will be created
+[0m  [32m+[0m[0m resource "aws_lb_listener_rule" "gateway" {
+      [32m+[0m[0m arn          = (known after apply)
+      [32m+[0m[0m id           = (known after apply)
+      [32m+[0m[0m listener_arn = (known after apply)
+      [32m+[0m[0m priority     = 110
+      [32m+[0m[0m tags         = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all     = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+
+      [32m+[0m[0m action {
+          [32m+[0m[0m order            = (known after apply)
+          [32m+[0m[0m target_group_arn = (known after apply)
+          [32m+[0m[0m type             = "forward"
+        }
+
+      [32m+[0m[0m condition {
+          [32m+[0m[0m path_pattern {
+              [32m+[0m[0m values = [
+                  [32m+[0m[0m "/containers/*",
+                  [32m+[0m[0m "/queue/chat/*",
+                  [32m+[0m[0m "/v1/containers/*",
+                  [32m+[0m[0m "/v1/evals/*",
+                  [32m+[0m[0m "/v1/memory/*",
+                ]
+            }
+        }
+    }
+
+[1m  # module.litellm.aws_lb_listener_rule.gateway["11"][0m will be created
+[0m  [32m+[0m[0m resource "aws_lb_listener_rule" "gateway" {
+      [32m+[0m[0m arn          = (known after apply)
+      [32m+[0m[0m id           = (known after apply)
+      [32m+[0m[0m listener_arn = (known after apply)
+      [32m+[0m[0m priority     = 111
+      [32m+[0m[0m tags         = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all     = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+
+      [32m+[0m[0m action {
+          [32m+[0m[0m order            = (known after apply)
+          [32m+[0m[0m target_group_arn = (known after apply)
+          [32m+[0m[0m type             = "forward"
+        }
+
+      [32m+[0m[0m condition {
+          [32m+[0m[0m path_pattern {
+              [32m+[0m[0m values = [
+                  [32m+[0m[0m "/anthropic/*",
+                  [32m+[0m[0m "/azure/*",
+                  [32m+[0m[0m "/azure_ai/*",
+                  [32m+[0m[0m "/interactions/*",
+                  [32m+[0m[0m "/v1beta/*",
+                ]
+            }
+        }
+    }
+
+[1m  # module.litellm.aws_lb_listener_rule.gateway["12"][0m will be created
+[0m  [32m+[0m[0m resource "aws_lb_listener_rule" "gateway" {
+      [32m+[0m[0m arn          = (known after apply)
+      [32m+[0m[0m id           = (known after apply)
+      [32m+[0m[0m listener_arn = (known after apply)
+      [32m+[0m[0m priority     = 112
+      [32m+[0m[0m tags         = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all     = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+
+      [32m+[0m[0m action {
+          [32m+[0m[0m order            = (known after apply)
+          [32m+[0m[0m target_group_arn = (known after apply)
+          [32m+[0m[0m type             = "forward"
+        }
+
+      [32m+[0m[0m condition {
+          [32m+[0m[0m path_pattern {
+              [32m+[0m[0m values = [
+                  [32m+[0m[0m "/aws/*",
+                  [32m+[0m[0m "/bedrock/*",
+                  [32m+[0m[0m "/cohere/*",
+                  [32m+[0m[0m "/comprehendmedical*",
+                  [32m+[0m[0m "/gemini/*",
+                ]
+            }
+        }
+    }
+
+[1m  # module.litellm.aws_lb_listener_rule.gateway["13"][0m will be created
+[0m  [32m+[0m[0m resource "aws_lb_listener_rule" "gateway" {
+      [32m+[0m[0m arn          = (known after apply)
+      [32m+[0m[0m id           = (known after apply)
+      [32m+[0m[0m listener_arn = (known after apply)
+      [32m+[0m[0m priority     = 113
+      [32m+[0m[0m tags         = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all     = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+
+      [32m+[0m[0m action {
+          [32m+[0m[0m order            = (known after apply)
+          [32m+[0m[0m target_group_arn = (known after apply)
+          [32m+[0m[0m type             = "forward"
+        }
+
+      [32m+[0m[0m condition {
+          [32m+[0m[0m path_pattern {
+              [32m+[0m[0m values = [
+                  [32m+[0m[0m "/assemblyai/*",
+                  [32m+[0m[0m "/eu.assemblyai/*",
+                  [32m+[0m[0m "/google/*",
+                  [32m+[0m[0m "/vertex-ai/*",
+                  [32m+[0m[0m "/vertex_ai/*",
+                ]
+            }
+        }
+    }
+
+[1m  # module.litellm.aws_lb_listener_rule.gateway["14"][0m will be created
+[0m  [32m+[0m[0m resource "aws_lb_listener_rule" "gateway" {
+      [32m+[0m[0m arn          = (known after apply)
+      [32m+[0m[0m id           = (known after apply)
+      [32m+[0m[0m listener_arn = (known after apply)
+      [32m+[0m[0m priority     = 114
+      [32m+[0m[0m tags         = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all     = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+
+      [32m+[0m[0m action {
+          [32m+[0m[0m order            = (known after apply)
+          [32m+[0m[0m target_group_arn = (known after apply)
+          [32m+[0m[0m type             = "forward"
+        }
+
+      [32m+[0m[0m condition {
+          [32m+[0m[0m path_pattern {
+              [32m+[0m[0m values = [
+                  [32m+[0m[0m "/groq/*",
+                  [32m+[0m[0m "/langfuse/*",
+                  [32m+[0m[0m "/mistral/*",
+                  [32m+[0m[0m "/vllm/*",
+                  [32m+[0m[0m "/voyage/*",
+                ]
+            }
+        }
+    }
+
+[1m  # module.litellm.aws_lb_listener_rule.gateway["15"][0m will be created
+[0m  [32m+[0m[0m resource "aws_lb_listener_rule" "gateway" {
+      [32m+[0m[0m arn          = (known after apply)
+      [32m+[0m[0m id           = (known after apply)
+      [32m+[0m[0m listener_arn = (known after apply)
+      [32m+[0m[0m priority     = 115
+      [32m+[0m[0m tags         = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all     = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+
+      [32m+[0m[0m action {
+          [32m+[0m[0m order            = (known after apply)
+          [32m+[0m[0m target_group_arn = (known after apply)
+          [32m+[0m[0m type             = "forward"
+        }
+
+      [32m+[0m[0m condition {
+          [32m+[0m[0m path_pattern {
+              [32m+[0m[0m values = [
+                  [32m+[0m[0m "/cursor/*",
+                  [32m+[0m[0m "/milvus/*",
+                  [32m+[0m[0m "/openai_passthrough/*",
+                  [32m+[0m[0m "/toolset/*",
+                  [32m+[0m[0m "/v1/realtime*",
+                ]
+            }
+        }
+    }
+
+[1m  # module.litellm.aws_lb_listener_rule.gateway["16"][0m will be created
+[0m  [32m+[0m[0m resource "aws_lb_listener_rule" "gateway" {
+      [32m+[0m[0m arn          = (known after apply)
+      [32m+[0m[0m id           = (known after apply)
+      [32m+[0m[0m listener_arn = (known after apply)
+      [32m+[0m[0m priority     = 116
+      [32m+[0m[0m tags         = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all     = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+
+      [32m+[0m[0m action {
+          [32m+[0m[0m order            = (known after apply)
+          [32m+[0m[0m target_group_arn = (known after apply)
+          [32m+[0m[0m type             = "forward"
+        }
+
+      [32m+[0m[0m condition {
+          [32m+[0m[0m path_pattern {
+              [32m+[0m[0m values = [
+                  [32m+[0m[0m "/health*",
+                  [32m+[0m[0m "/metrics",
+                  [32m+[0m[0m "/realtime*",
+                  [32m+[0m[0m "/test*",
+                ]
+            }
+        }
+    }
+
+[1m  # module.litellm.aws_lb_listener_rule.gateway["2"][0m will be created
+[0m  [32m+[0m[0m resource "aws_lb_listener_rule" "gateway" {
+      [32m+[0m[0m arn          = (known after apply)
+      [32m+[0m[0m id           = (known after apply)
+      [32m+[0m[0m listener_arn = (known after apply)
+      [32m+[0m[0m priority     = 102
+      [32m+[0m[0m tags         = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all     = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+
+      [32m+[0m[0m action {
+          [32m+[0m[0m order            = (known after apply)
+          [32m+[0m[0m target_group_arn = (known after apply)
+          [32m+[0m[0m type             = "forward"
+        }
+
+      [32m+[0m[0m condition {
+          [32m+[0m[0m path_pattern {
+              [32m+[0m[0m values = [
+                  [32m+[0m[0m "/files*",
+                  [32m+[0m[0m "/images/*",
+                  [32m+[0m[0m "/v1/batches*",
+                  [32m+[0m[0m "/v1/files*",
+                  [32m+[0m[0m "/v1/images/*",
+                ]
+            }
+        }
+    }
+
+[1m  # module.litellm.aws_lb_listener_rule.gateway["3"][0m will be created
+[0m  [32m+[0m[0m resource "aws_lb_listener_rule" "gateway" {
+      [32m+[0m[0m arn          = (known after apply)
+      [32m+[0m[0m id           = (known after apply)
+      [32m+[0m[0m listener_arn = (known after apply)
+      [32m+[0m[0m priority     = 103
+      [32m+[0m[0m tags         = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all     = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+
+      [32m+[0m[0m action {
+          [32m+[0m[0m order            = (known after apply)
+          [32m+[0m[0m target_group_arn = (known after apply)
+          [32m+[0m[0m type             = "forward"
+        }
+
+      [32m+[0m[0m condition {
+          [32m+[0m[0m path_pattern {
+              [32m+[0m[0m values = [
+                  [32m+[0m[0m "/batches*",
+                  [32m+[0m[0m "/fine-tuning/*",
+                  [32m+[0m[0m "/fine_tuning/*",
+                  [32m+[0m[0m "/v1/fine-tuning/*",
+                  [32m+[0m[0m "/v1/fine_tuning/*",
+                ]
+            }
+        }
+    }
+
+[1m  # module.litellm.aws_lb_listener_rule.gateway["4"][0m will be created
+[0m  [32m+[0m[0m resource "aws_lb_listener_rule" "gateway" {
+      [32m+[0m[0m arn          = (known after apply)
+      [32m+[0m[0m id           = (known after apply)
+      [32m+[0m[0m listener_arn = (known after apply)
+      [32m+[0m[0m priority     = 104
+      [32m+[0m[0m tags         = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all     = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+
+      [32m+[0m[0m action {
+          [32m+[0m[0m order            = (known after apply)
+          [32m+[0m[0m target_group_arn = (known after apply)
+          [32m+[0m[0m type             = "forward"
+        }
+
+      [32m+[0m[0m condition {
+          [32m+[0m[0m path_pattern {
+              [32m+[0m[0m values = [
+                  [32m+[0m[0m "/responses*",
+                  [32m+[0m[0m "/threads*",
+                  [32m+[0m[0m "/v1/assistants*",
+                  [32m+[0m[0m "/v1/responses*",
+                  [32m+[0m[0m "/v1/threads*",
+                ]
+            }
+        }
+    }
+
+[1m  # module.litellm.aws_lb_listener_rule.gateway["5"][0m will be created
+[0m  [32m+[0m[0m resource "aws_lb_listener_rule" "gateway" {
+      [32m+[0m[0m arn          = (known after apply)
+      [32m+[0m[0m id           = (known after apply)
+      [32m+[0m[0m listener_arn = (known after apply)
+      [32m+[0m[0m priority     = 105
+      [32m+[0m[0m tags         = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all     = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+
+      [32m+[0m[0m action {
+          [32m+[0m[0m order            = (known after apply)
+          [32m+[0m[0m target_group_arn = (known after apply)
+          [32m+[0m[0m type             = "forward"
+        }
+
+      [32m+[0m[0m condition {
+          [32m+[0m[0m path_pattern {
+              [32m+[0m[0m values = [
+                  [32m+[0m[0m "/assistants*",
+                  [32m+[0m[0m "/v1/indexes*",
+                  [32m+[0m[0m "/v1/models*",
+                  [32m+[0m[0m "/v1/vector_stores*",
+                  [32m+[0m[0m "/vector_stores*",
+                ]
+            }
+        }
+    }
+
+[1m  # module.litellm.aws_lb_listener_rule.gateway["6"][0m will be created
+[0m  [32m+[0m[0m resource "aws_lb_listener_rule" "gateway" {
+      [32m+[0m[0m arn          = (known after apply)
+      [32m+[0m[0m id           = (known after apply)
+      [32m+[0m[0m listener_arn = (known after apply)
+      [32m+[0m[0m priority     = 106
+      [32m+[0m[0m tags         = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all     = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+
+      [32m+[0m[0m action {
+          [32m+[0m[0m order            = (known after apply)
+          [32m+[0m[0m target_group_arn = (known after apply)
+          [32m+[0m[0m type             = "forward"
+        }
+
+      [32m+[0m[0m condition {
+          [32m+[0m[0m path_pattern {
+              [32m+[0m[0m values = [
+                  [32m+[0m[0m "/engines/*",
+                  [32m+[0m[0m "/messages*",
+                  [32m+[0m[0m "/models*",
+                  [32m+[0m[0m "/openai/*",
+                  [32m+[0m[0m "/v1/messages*",
+                ]
+            }
+        }
+    }
+
+[1m  # module.litellm.aws_lb_listener_rule.gateway["7"][0m will be created
+[0m  [32m+[0m[0m resource "aws_lb_listener_rule" "gateway" {
+      [32m+[0m[0m arn          = (known after apply)
+      [32m+[0m[0m id           = (known after apply)
+      [32m+[0m[0m listener_arn = (known after apply)
+      [32m+[0m[0m priority     = 107
+      [32m+[0m[0m tags         = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all     = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+
+      [32m+[0m[0m action {
+          [32m+[0m[0m order            = (known after apply)
+          [32m+[0m[0m target_group_arn = (known after apply)
+          [32m+[0m[0m type             = "forward"
+        }
+
+      [32m+[0m[0m condition {
+          [32m+[0m[0m path_pattern {
+              [32m+[0m[0m values = [
+                  [32m+[0m[0m "/rerank*",
+                  [32m+[0m[0m "/v1/a2a/*",
+                  [32m+[0m[0m "/v1/rerank*",
+                  [32m+[0m[0m "/v1/skills/*",
+                  [32m+[0m[0m "/v2/rerank*",
+                ]
+            }
+        }
+    }
+
+[1m  # module.litellm.aws_lb_listener_rule.gateway["8"][0m will be created
+[0m  [32m+[0m[0m resource "aws_lb_listener_rule" "gateway" {
+      [32m+[0m[0m arn          = (known after apply)
+      [32m+[0m[0m id           = (known after apply)
+      [32m+[0m[0m listener_arn = (known after apply)
+      [32m+[0m[0m priority     = 108
+      [32m+[0m[0m tags         = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all     = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+
+      [32m+[0m[0m action {
+          [32m+[0m[0m order            = (known after apply)
+          [32m+[0m[0m target_group_arn = (known after apply)
+          [32m+[0m[0m type             = "forward"
+        }
+
+      [32m+[0m[0m condition {
+          [32m+[0m[0m path_pattern {
+              [32m+[0m[0m values = [
+                  [32m+[0m[0m "/ocr*",
+                  [32m+[0m[0m "/rag/*",
+                  [32m+[0m[0m "/v1/ocr*",
+                  [32m+[0m[0m "/v1/rag/*",
+                  [32m+[0m[0m "/v1/video/*",
+                ]
+            }
+        }
+    }
+
+[1m  # module.litellm.aws_lb_listener_rule.gateway["9"][0m will be created
+[0m  [32m+[0m[0m resource "aws_lb_listener_rule" "gateway" {
+      [32m+[0m[0m arn          = (known after apply)
+      [32m+[0m[0m id           = (known after apply)
+      [32m+[0m[0m listener_arn = (known after apply)
+      [32m+[0m[0m priority     = 109
+      [32m+[0m[0m tags         = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all     = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+
+      [32m+[0m[0m action {
+          [32m+[0m[0m order            = (known after apply)
+          [32m+[0m[0m target_group_arn = (known after apply)
+          [32m+[0m[0m type             = "forward"
+        }
+
+      [32m+[0m[0m condition {
+          [32m+[0m[0m path_pattern {
+              [32m+[0m[0m values = [
+                  [32m+[0m[0m "/search*",
+                  [32m+[0m[0m "/v1/search*",
+                  [32m+[0m[0m "/v1/videos/*",
+                  [32m+[0m[0m "/video/*",
+                  [32m+[0m[0m "/videos/*",
+                ]
+            }
+        }
+    }
+
+[1m  # module.litellm.aws_lb_listener_rule.ui_exact[0m will be created
+[0m  [32m+[0m[0m resource "aws_lb_listener_rule" "ui_exact" {
+      [32m+[0m[0m arn          = (known after apply)
+      [32m+[0m[0m id           = (known after apply)
+      [32m+[0m[0m listener_arn = (known after apply)
+      [32m+[0m[0m priority     = 10
+      [32m+[0m[0m tags         = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all     = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+
+      [32m+[0m[0m action {
+          [32m+[0m[0m order            = (known after apply)
+          [32m+[0m[0m target_group_arn = (known after apply)
+          [32m+[0m[0m type             = "forward"
+        }
+
+      [32m+[0m[0m condition {
+          [32m+[0m[0m path_pattern {
+              [32m+[0m[0m values = [
+                  [32m+[0m[0m "/",
+                  [32m+[0m[0m "/favicon.ico",
+                  [32m+[0m[0m "/ui",
+                ]
+            }
+        }
+    }
+
+[1m  # module.litellm.aws_lb_listener_rule.ui_prefix[0m will be created
+[0m  [32m+[0m[0m resource "aws_lb_listener_rule" "ui_prefix" {
+      [32m+[0m[0m arn          = (known after apply)
+      [32m+[0m[0m id           = (known after apply)
+      [32m+[0m[0m listener_arn = (known after apply)
+      [32m+[0m[0m priority     = 20
+      [32m+[0m[0m tags         = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all     = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+
+      [32m+[0m[0m action {
+          [32m+[0m[0m order            = (known after apply)
+          [32m+[0m[0m target_group_arn = (known after apply)
+          [32m+[0m[0m type             = "forward"
+        }
+
+      [32m+[0m[0m condition {
+          [32m+[0m[0m path_pattern {
+              [32m+[0m[0m values = [
+                  [32m+[0m[0m "/_next/*",
+                  [32m+[0m[0m "/assets/*",
+                  [32m+[0m[0m "/litellm-asset-prefix/*",
+                  [32m+[0m[0m "/ui/*",
+                ]
+            }
+        }
+    }
+
+[1m  # module.litellm.aws_lb_target_group.backend[0m will be created
+[0m  [32m+[0m[0m resource "aws_lb_target_group" "backend" {
+      [32m+[0m[0m arn                                = (known after apply)
+      [32m+[0m[0m arn_suffix                         = (known after apply)
+      [32m+[0m[0m connection_termination             = (known after apply)
+      [32m+[0m[0m deregistration_delay               = "30"
+      [32m+[0m[0m id                                 = (known after apply)
+      [32m+[0m[0m ip_address_type                    = (known after apply)
+      [32m+[0m[0m lambda_multi_value_headers_enabled = false
+      [32m+[0m[0m load_balancer_arns                 = (known after apply)
+      [32m+[0m[0m load_balancing_algorithm_type      = (known after apply)
+      [32m+[0m[0m load_balancing_anomaly_mitigation  = (known after apply)
+      [32m+[0m[0m load_balancing_cross_zone_enabled  = (known after apply)
+      [32m+[0m[0m name                               = "diu-litellm-test-backend"
+      [32m+[0m[0m name_prefix                        = (known after apply)
+      [32m+[0m[0m port                               = 4001
+      [32m+[0m[0m preserve_client_ip                 = (known after apply)
+      [32m+[0m[0m protocol                           = "HTTP"
+      [32m+[0m[0m protocol_version                   = (known after apply)
+      [32m+[0m[0m proxy_protocol_v2                  = false
+      [32m+[0m[0m slow_start                         = 0
+      [32m+[0m[0m tags                               = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all                           = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m target_type                        = "ip"
+      [32m+[0m[0m vpc_id                             = (known after apply)
+
+      [32m+[0m[0m health_check {
+          [32m+[0m[0m enabled             = true
+          [32m+[0m[0m healthy_threshold   = 2
+          [32m+[0m[0m interval            = 30
+          [32m+[0m[0m matcher             = "200-299"
+          [32m+[0m[0m path                = "/health/readiness"
+          [32m+[0m[0m port                = "traffic-port"
+          [32m+[0m[0m protocol            = "HTTP"
+          [32m+[0m[0m timeout             = 10
+          [32m+[0m[0m unhealthy_threshold = 3
+        }
+
+      [32m+[0m[0m stickiness (known after apply)
+
+      [32m+[0m[0m target_failover (known after apply)
+
+      [32m+[0m[0m target_group_health (known after apply)
+
+      [32m+[0m[0m target_health_state (known after apply)
+    }
+
+[1m  # module.litellm.aws_lb_target_group.gateway[0m will be created
+[0m  [32m+[0m[0m resource "aws_lb_target_group" "gateway" {
+      [32m+[0m[0m arn                                = (known after apply)
+      [32m+[0m[0m arn_suffix                         = (known after apply)
+      [32m+[0m[0m connection_termination             = (known after apply)
+      [32m+[0m[0m deregistration_delay               = "30"
+      [32m+[0m[0m id                                 = (known after apply)
+      [32m+[0m[0m ip_address_type                    = (known after apply)
+      [32m+[0m[0m lambda_multi_value_headers_enabled = false
+      [32m+[0m[0m load_balancer_arns                 = (known after apply)
+      [32m+[0m[0m load_balancing_algorithm_type      = (known after apply)
+      [32m+[0m[0m load_balancing_anomaly_mitigation  = (known after apply)
+      [32m+[0m[0m load_balancing_cross_zone_enabled  = (known after apply)
+      [32m+[0m[0m name                               = "diu-litellm-test-gateway"
+      [32m+[0m[0m name_prefix                        = (known after apply)
+      [32m+[0m[0m port                               = 4000
+      [32m+[0m[0m preserve_client_ip                 = (known after apply)
+      [32m+[0m[0m protocol                           = "HTTP"
+      [32m+[0m[0m protocol_version                   = (known after apply)
+      [32m+[0m[0m proxy_protocol_v2                  = false
+      [32m+[0m[0m slow_start                         = 0
+      [32m+[0m[0m tags                               = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all                           = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m target_type                        = "ip"
+      [32m+[0m[0m vpc_id                             = (known after apply)
+
+      [32m+[0m[0m health_check {
+          [32m+[0m[0m enabled             = true
+          [32m+[0m[0m healthy_threshold   = 2
+          [32m+[0m[0m interval            = 30
+          [32m+[0m[0m matcher             = "200-299"
+          [32m+[0m[0m path                = "/health/readiness"
+          [32m+[0m[0m port                = "traffic-port"
+          [32m+[0m[0m protocol            = "HTTP"
+          [32m+[0m[0m timeout             = 10
+          [32m+[0m[0m unhealthy_threshold = 3
+        }
+
+      [32m+[0m[0m stickiness (known after apply)
+
+      [32m+[0m[0m target_failover (known after apply)
+
+      [32m+[0m[0m target_group_health (known after apply)
+
+      [32m+[0m[0m target_health_state (known after apply)
+    }
+
+[1m  # module.litellm.aws_lb_target_group.ui[0m will be created
+[0m  [32m+[0m[0m resource "aws_lb_target_group" "ui" {
+      [32m+[0m[0m arn                                = (known after apply)
+      [32m+[0m[0m arn_suffix                         = (known after apply)
+      [32m+[0m[0m connection_termination             = (known after apply)
+      [32m+[0m[0m deregistration_delay               = "30"
+      [32m+[0m[0m id                                 = (known after apply)
+      [32m+[0m[0m ip_address_type                    = (known after apply)
+      [32m+[0m[0m lambda_multi_value_headers_enabled = false
+      [32m+[0m[0m load_balancer_arns                 = (known after apply)
+      [32m+[0m[0m load_balancing_algorithm_type      = (known after apply)
+      [32m+[0m[0m load_balancing_anomaly_mitigation  = (known after apply)
+      [32m+[0m[0m load_balancing_cross_zone_enabled  = (known after apply)
+      [32m+[0m[0m name                               = "diu-litellm-test-ui"
+      [32m+[0m[0m name_prefix                        = (known after apply)
+      [32m+[0m[0m port                               = 3000
+      [32m+[0m[0m preserve_client_ip                 = (known after apply)
+      [32m+[0m[0m protocol                           = "HTTP"
+      [32m+[0m[0m protocol_version                   = (known after apply)
+      [32m+[0m[0m proxy_protocol_v2                  = false
+      [32m+[0m[0m slow_start                         = 0
+      [32m+[0m[0m tags                               = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all                           = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m target_type                        = "ip"
+      [32m+[0m[0m vpc_id                             = (known after apply)
+
+      [32m+[0m[0m health_check {
+          [32m+[0m[0m enabled             = true
+          [32m+[0m[0m healthy_threshold   = 2
+          [32m+[0m[0m interval            = 30
+          [32m+[0m[0m matcher             = "200-299"
+          [32m+[0m[0m path                = "/healthz"
+          [32m+[0m[0m port                = "traffic-port"
+          [32m+[0m[0m protocol            = "HTTP"
+          [32m+[0m[0m timeout             = 5
+          [32m+[0m[0m unhealthy_threshold = 3
+        }
+
+      [32m+[0m[0m stickiness (known after apply)
+
+      [32m+[0m[0m target_failover (known after apply)
+
+      [32m+[0m[0m target_group_health (known after apply)
+
+      [32m+[0m[0m target_health_state (known after apply)
+    }
+
+[1m  # module.litellm.aws_nat_gateway.this[0][0m will be created
+[0m  [32m+[0m[0m resource "aws_nat_gateway" "this" {
+      [32m+[0m[0m allocation_id                      = (known after apply)
+      [32m+[0m[0m association_id                     = (known after apply)
+      [32m+[0m[0m connectivity_type                  = "public"
+      [32m+[0m[0m id                                 = (known after apply)
+      [32m+[0m[0m network_interface_id               = (known after apply)
+      [32m+[0m[0m private_ip                         = (known after apply)
+      [32m+[0m[0m public_ip                          = (known after apply)
+      [32m+[0m[0m secondary_private_ip_address_count = (known after apply)
+      [32m+[0m[0m secondary_private_ip_addresses     = (known after apply)
+      [32m+[0m[0m subnet_id                          = (known after apply)
+      [32m+[0m[0m tags                               = {
+          [32m+[0m[0m "Name"          = "diu-litellm-test"
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all                           = {
+          [32m+[0m[0m "Name"          = "diu-litellm-test"
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+    }
+
+[1m  # module.litellm.aws_route_table.private[0][0m will be created
+[0m  [32m+[0m[0m resource "aws_route_table" "private" {
+      [32m+[0m[0m arn              = (known after apply)
+      [32m+[0m[0m id               = (known after apply)
+      [32m+[0m[0m owner_id         = (known after apply)
+      [32m+[0m[0m propagating_vgws = (known after apply)
+      [32m+[0m[0m route            = [
+          [32m+[0m[0m {
+              [32m+[0m[0m cidr_block                 = "0.0.0.0/0"
+              [32m+[0m[0m nat_gateway_id             = (known after apply)
+                [90m# (11 unchanged attributes hidden)[0m[0m
+            },
+        ]
+      [32m+[0m[0m tags             = {
+          [32m+[0m[0m "Name"          = "diu-litellm-test-private"
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all         = {
+          [32m+[0m[0m "Name"          = "diu-litellm-test-private"
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m vpc_id           = (known after apply)
+    }
+
+[1m  # module.litellm.aws_route_table.public[0][0m will be created
+[0m  [32m+[0m[0m resource "aws_route_table" "public" {
+      [32m+[0m[0m arn              = (known after apply)
+      [32m+[0m[0m id               = (known after apply)
+      [32m+[0m[0m owner_id         = (known after apply)
+      [32m+[0m[0m propagating_vgws = (known after apply)
+      [32m+[0m[0m route            = [
+          [32m+[0m[0m {
+              [32m+[0m[0m cidr_block                 = "0.0.0.0/0"
+              [32m+[0m[0m gateway_id                 = (known after apply)
+                [90m# (11 unchanged attributes hidden)[0m[0m
+            },
+        ]
+      [32m+[0m[0m tags             = {
+          [32m+[0m[0m "Name"          = "diu-litellm-test-public"
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all         = {
+          [32m+[0m[0m "Name"          = "diu-litellm-test-public"
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m vpc_id           = (known after apply)
+    }
+
+[1m  # module.litellm.aws_route_table_association.private[0][0m will be created
+[0m  [32m+[0m[0m resource "aws_route_table_association" "private" {
+      [32m+[0m[0m id             = (known after apply)
+      [32m+[0m[0m route_table_id = (known after apply)
+      [32m+[0m[0m subnet_id      = (known after apply)
+    }
+
+[1m  # module.litellm.aws_route_table_association.private[1][0m will be created
+[0m  [32m+[0m[0m resource "aws_route_table_association" "private" {
+      [32m+[0m[0m id             = (known after apply)
+      [32m+[0m[0m route_table_id = (known after apply)
+      [32m+[0m[0m subnet_id      = (known after apply)
+    }
+
+[1m  # module.litellm.aws_route_table_association.public[0][0m will be created
+[0m  [32m+[0m[0m resource "aws_route_table_association" "public" {
+      [32m+[0m[0m id             = (known after apply)
+      [32m+[0m[0m route_table_id = (known after apply)
+      [32m+[0m[0m subnet_id      = (known after apply)
+    }
+
+[1m  # module.litellm.aws_route_table_association.public[1][0m will be created
+[0m  [32m+[0m[0m resource "aws_route_table_association" "public" {
+      [32m+[0m[0m id             = (known after apply)
+      [32m+[0m[0m route_table_id = (known after apply)
+      [32m+[0m[0m subnet_id      = (known after apply)
+    }
+
+[1m  # module.litellm.aws_s3_bucket.this[0m will be created
+[0m  [32m+[0m[0m resource "aws_s3_bucket" "this" {
+      [32m+[0m[0m acceleration_status         = (known after apply)
+      [32m+[0m[0m acl                         = (known after apply)
+      [32m+[0m[0m arn                         = (known after apply)
+      [32m+[0m[0m bucket                      = (known after apply)
+      [32m+[0m[0m bucket_domain_name          = (known after apply)
+      [32m+[0m[0m bucket_prefix               = (known after apply)
+      [32m+[0m[0m bucket_regional_domain_name = (known after apply)
+      [32m+[0m[0m force_destroy               = false
+      [32m+[0m[0m hosted_zone_id              = (known after apply)
+      [32m+[0m[0m id                          = (known after apply)
+      [32m+[0m[0m object_lock_enabled         = (known after apply)
+      [32m+[0m[0m policy                      = (known after apply)
+      [32m+[0m[0m region                      = (known after apply)
+      [32m+[0m[0m request_payer               = (known after apply)
+      [32m+[0m[0m tags                        = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all                    = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m website_domain              = (known after apply)
+      [32m+[0m[0m website_endpoint            = (known after apply)
+
+      [32m+[0m[0m cors_rule (known after apply)
+
+      [32m+[0m[0m grant (known after apply)
+
+      [32m+[0m[0m lifecycle_rule (known after apply)
+
+      [32m+[0m[0m logging (known after apply)
+
+      [32m+[0m[0m object_lock_configuration (known after apply)
+
+      [32m+[0m[0m replication_configuration (known after apply)
+
+      [32m+[0m[0m server_side_encryption_configuration (known after apply)
+
+      [32m+[0m[0m versioning (known after apply)
+
+      [32m+[0m[0m website (known after apply)
+    }
+
+[1m  # module.litellm.aws_s3_bucket_public_access_block.this[0m will be created
+[0m  [32m+[0m[0m resource "aws_s3_bucket_public_access_block" "this" {
+      [32m+[0m[0m block_public_acls       = true
+      [32m+[0m[0m block_public_policy     = true
+      [32m+[0m[0m bucket                  = (known after apply)
+      [32m+[0m[0m id                      = (known after apply)
+      [32m+[0m[0m ignore_public_acls      = true
+      [32m+[0m[0m restrict_public_buckets = true
+    }
+
+[1m  # module.litellm.aws_s3_bucket_server_side_encryption_configuration.this[0m will be created
+[0m  [32m+[0m[0m resource "aws_s3_bucket_server_side_encryption_configuration" "this" {
+      [32m+[0m[0m bucket = (known after apply)
+      [32m+[0m[0m id     = (known after apply)
+
+      [32m+[0m[0m rule {
+          [32m+[0m[0m apply_server_side_encryption_by_default {
+              [32m+[0m[0m sse_algorithm     = "AES256"
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            }
+        }
+    }
+
+[1m  # module.litellm.aws_s3_bucket_versioning.this[0m will be created
+[0m  [32m+[0m[0m resource "aws_s3_bucket_versioning" "this" {
+      [32m+[0m[0m bucket = (known after apply)
+      [32m+[0m[0m id     = (known after apply)
+
+      [32m+[0m[0m versioning_configuration {
+          [32m+[0m[0m mfa_delete = (known after apply)
+          [32m+[0m[0m status     = "Enabled"
+        }
+    }
+
+[1m  # module.litellm.aws_s3_object.proxy_config[0][0m will be created
+[0m  [32m+[0m[0m resource "aws_s3_object" "proxy_config" {
+      [32m+[0m[0m acl                    = (known after apply)
+      [32m+[0m[0m arn                    = (known after apply)
+      [32m+[0m[0m bucket                 = (known after apply)
+      [32m+[0m[0m bucket_key_enabled     = (known after apply)
+      [32m+[0m[0m checksum_crc32         = (known after apply)
+      [32m+[0m[0m checksum_crc32c        = (known after apply)
+      [32m+[0m[0m checksum_crc64nvme     = (known after apply)
+      [32m+[0m[0m checksum_sha1          = (known after apply)
+      [32m+[0m[0m checksum_sha256        = (known after apply)
+      [32m+[0m[0m content                = <<-EOT
+            "model_list":
+            - "litellm_params":
+                "aws_region_name": "eu-central-1"
+                "model": "bedrock/eu.anthropic.claude-sonnet-4-6"
+              "model_name": "claude-sonnet"
+            - "litellm_params":
+                "aws_region_name": "eu-central-1"
+                "model": "bedrock/eu.anthropic.claude-opus-4-6-v1"
+              "model_name": "claude-opus"
+            - "litellm_params":
+                "aws_region_name": "eu-central-1"
+                "model": "bedrock/eu.anthropic.*"
+              "model_name": "bedrock/eu.anthropic.*"
+        EOT
+      [32m+[0m[0m content_type           = "application/yaml"
+      [32m+[0m[0m etag                   = (known after apply)
+      [32m+[0m[0m force_destroy          = false
+      [32m+[0m[0m id                     = (known after apply)
+      [32m+[0m[0m key                    = "config/litellm-config.yaml"
+      [32m+[0m[0m kms_key_id             = (known after apply)
+      [32m+[0m[0m server_side_encryption = (known after apply)
+      [32m+[0m[0m storage_class          = (known after apply)
+      [32m+[0m[0m tags_all               = (known after apply)
+      [32m+[0m[0m version_id             = (known after apply)
+    }
+
+[1m  # module.litellm.aws_secretsmanager_secret.database_url[0][0m will be created
+[0m  [32m+[0m[0m resource "aws_secretsmanager_secret" "database_url" {
+      [32m+[0m[0m arn                            = (known after apply)
+      [32m+[0m[0m description                    = "DATABASE_URL for an existing Postgres, used when create_database = false."
+      [32m+[0m[0m force_overwrite_replica_secret = false
+      [32m+[0m[0m id                             = (known after apply)
+      [32m+[0m[0m name                           = "diu-litellm-test-database-url"
+      [32m+[0m[0m name_prefix                    = (known after apply)
+      [32m+[0m[0m policy                         = (known after apply)
+      [32m+[0m[0m recovery_window_in_days        = 0
+      [32m+[0m[0m tags                           = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all                       = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+
+      [32m+[0m[0m replica (known after apply)
+    }
+
+[1m  # module.litellm.aws_secretsmanager_secret.master_key[0m will be created
+[0m  [32m+[0m[0m resource "aws_secretsmanager_secret" "master_key" {
+      [32m+[0m[0m arn                            = (known after apply)
+      [32m+[0m[0m description                    = "LITELLM_MASTER_KEY for gateway + backend."
+      [32m+[0m[0m force_overwrite_replica_secret = false
+      [32m+[0m[0m id                             = (known after apply)
+      [32m+[0m[0m name                           = "diu-litellm-test-master-key"
+      [32m+[0m[0m name_prefix                    = (known after apply)
+      [32m+[0m[0m policy                         = (known after apply)
+      [32m+[0m[0m recovery_window_in_days        = 0
+      [32m+[0m[0m tags                           = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all                       = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+
+      [32m+[0m[0m replica (known after apply)
+    }
+
+[1m  # module.litellm.aws_secretsmanager_secret_version.database_url[0][0m will be created
+[0m  [32m+[0m[0m resource "aws_secretsmanager_secret_version" "database_url" {
+      [32m+[0m[0m arn                  = (known after apply)
+      [32m+[0m[0m has_secret_string_wo = (known after apply)
+      [32m+[0m[0m id                   = (known after apply)
+      [32m+[0m[0m secret_id            = (known after apply)
+      [32m+[0m[0m secret_string        = (sensitive value)
+      [32m+[0m[0m secret_string_wo     = (write-only attribute)
+      [32m+[0m[0m version_id           = (known after apply)
+      [32m+[0m[0m version_stages       = (known after apply)
+    }
+
+[1m  # module.litellm.aws_secretsmanager_secret_version.master_key[0m will be created
+[0m  [32m+[0m[0m resource "aws_secretsmanager_secret_version" "master_key" {
+      [32m+[0m[0m arn                  = (known after apply)
+      [32m+[0m[0m has_secret_string_wo = (known after apply)
+      [32m+[0m[0m id                   = (known after apply)
+      [32m+[0m[0m secret_id            = (known after apply)
+      [32m+[0m[0m secret_string        = (sensitive value)
+      [32m+[0m[0m secret_string_wo     = (write-only attribute)
+      [32m+[0m[0m version_id           = (known after apply)
+      [32m+[0m[0m version_stages       = (known after apply)
+    }
+
+[1m  # module.litellm.aws_security_group.alb[0m will be created
+[0m  [32m+[0m[0m resource "aws_security_group" "alb" {
+      [32m+[0m[0m arn                    = (known after apply)
+      [32m+[0m[0m description            = "Inbound HTTP/HTTPS to the LiteLLM ALB."
+      [32m+[0m[0m egress                 = [
+          [32m+[0m[0m {
+              [32m+[0m[0m cidr_blocks      = [
+                  [32m+[0m[0m "0.0.0.0/0",
+                ]
+              [32m+[0m[0m description      = "All egress"
+              [32m+[0m[0m from_port        = 0
+              [32m+[0m[0m ipv6_cidr_blocks = []
+              [32m+[0m[0m prefix_list_ids  = []
+              [32m+[0m[0m protocol         = "-1"
+              [32m+[0m[0m security_groups  = []
+              [32m+[0m[0m self             = false
+              [32m+[0m[0m to_port          = 0
+            },
+        ]
+      [32m+[0m[0m id                     = (known after apply)
+      [32m+[0m[0m ingress                = [
+          [32m+[0m[0m {
+              [32m+[0m[0m cidr_blocks      = [
+                  [32m+[0m[0m "0.0.0.0/0",
+                ]
+              [32m+[0m[0m description      = "HTTP from anywhere"
+              [32m+[0m[0m from_port        = 80
+              [32m+[0m[0m ipv6_cidr_blocks = []
+              [32m+[0m[0m prefix_list_ids  = []
+              [32m+[0m[0m protocol         = "tcp"
+              [32m+[0m[0m security_groups  = []
+              [32m+[0m[0m self             = false
+              [32m+[0m[0m to_port          = 80
+            },
+          [32m+[0m[0m {
+              [32m+[0m[0m cidr_blocks      = [
+                  [32m+[0m[0m "0.0.0.0/0",
+                ]
+              [32m+[0m[0m description      = "HTTPS from anywhere"
+              [32m+[0m[0m from_port        = 443
+              [32m+[0m[0m ipv6_cidr_blocks = []
+              [32m+[0m[0m prefix_list_ids  = []
+              [32m+[0m[0m protocol         = "tcp"
+              [32m+[0m[0m security_groups  = []
+              [32m+[0m[0m self             = false
+              [32m+[0m[0m to_port          = 443
+            },
+        ]
+      [32m+[0m[0m name                   = "diu-litellm-test-alb"
+      [32m+[0m[0m name_prefix            = (known after apply)
+      [32m+[0m[0m owner_id               = (known after apply)
+      [32m+[0m[0m revoke_rules_on_delete = false
+      [32m+[0m[0m tags                   = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all               = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m vpc_id                 = (known after apply)
+    }
+
+[1m  # module.litellm.aws_security_group.redis[0][0m will be created
+[0m  [32m+[0m[0m resource "aws_security_group" "redis" {
+      [32m+[0m[0m arn                    = (known after apply)
+      [32m+[0m[0m description            = "ElastiCache Redis - tasks only."
+      [32m+[0m[0m egress                 = (known after apply)
+      [32m+[0m[0m id                     = (known after apply)
+      [32m+[0m[0m ingress                = [
+          [32m+[0m[0m {
+              [32m+[0m[0m cidr_blocks      = []
+              [32m+[0m[0m description      = "Redis from ECS tasks"
+              [32m+[0m[0m from_port        = 6379
+              [32m+[0m[0m ipv6_cidr_blocks = []
+              [32m+[0m[0m prefix_list_ids  = []
+              [32m+[0m[0m protocol         = "tcp"
+              [32m+[0m[0m security_groups  = (known after apply)
+              [32m+[0m[0m self             = false
+              [32m+[0m[0m to_port          = 6379
+            },
+        ]
+      [32m+[0m[0m name                   = "diu-litellm-test-redis"
+      [32m+[0m[0m name_prefix            = (known after apply)
+      [32m+[0m[0m owner_id               = (known after apply)
+      [32m+[0m[0m revoke_rules_on_delete = false
+      [32m+[0m[0m tags                   = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all               = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m vpc_id                 = (known after apply)
+    }
+
+[1m  # module.litellm.aws_security_group.tasks[0m will be created
+[0m  [32m+[0m[0m resource "aws_security_group" "tasks" {
+      [32m+[0m[0m arn                    = (known after apply)
+      [32m+[0m[0m description            = "ECS tasks (gateway/backend/ui)."
+      [32m+[0m[0m egress                 = [
+          [32m+[0m[0m {
+              [32m+[0m[0m cidr_blocks      = [
+                  [32m+[0m[0m "0.0.0.0/0",
+                ]
+              [32m+[0m[0m description      = "All egress (LLM providers, RDS, Redis)"
+              [32m+[0m[0m from_port        = 0
+              [32m+[0m[0m ipv6_cidr_blocks = []
+              [32m+[0m[0m prefix_list_ids  = []
+              [32m+[0m[0m protocol         = "-1"
+              [32m+[0m[0m security_groups  = []
+              [32m+[0m[0m self             = false
+              [32m+[0m[0m to_port          = 0
+            },
+        ]
+      [32m+[0m[0m id                     = (known after apply)
+      [32m+[0m[0m ingress                = [
+          [32m+[0m[0m {
+              [32m+[0m[0m cidr_blocks      = []
+              [32m+[0m[0m description      = "ALB to tasks"
+              [32m+[0m[0m from_port        = 0
+              [32m+[0m[0m ipv6_cidr_blocks = []
+              [32m+[0m[0m prefix_list_ids  = []
+              [32m+[0m[0m protocol         = "tcp"
+              [32m+[0m[0m security_groups  = (known after apply)
+              [32m+[0m[0m self             = false
+              [32m+[0m[0m to_port          = 65535
+            },
+        ]
+      [32m+[0m[0m name                   = "diu-litellm-test-tasks"
+      [32m+[0m[0m name_prefix            = (known after apply)
+      [32m+[0m[0m owner_id               = (known after apply)
+      [32m+[0m[0m revoke_rules_on_delete = false
+      [32m+[0m[0m tags                   = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all               = {
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m vpc_id                 = (known after apply)
+    }
+
+[1m  # module.litellm.aws_subnet.private[0][0m will be created
+[0m  [32m+[0m[0m resource "aws_subnet" "private" {
+      [32m+[0m[0m arn                                            = (known after apply)
+      [32m+[0m[0m assign_ipv6_address_on_creation                = false
+      [32m+[0m[0m availability_zone                              = "eu-central-1a"
+      [32m+[0m[0m availability_zone_id                           = (known after apply)
+      [32m+[0m[0m cidr_block                                     = "10.40.10.0/24"
+      [32m+[0m[0m enable_dns64                                   = false
+      [32m+[0m[0m enable_resource_name_dns_a_record_on_launch    = false
+      [32m+[0m[0m enable_resource_name_dns_aaaa_record_on_launch = false
+      [32m+[0m[0m id                                             = (known after apply)
+      [32m+[0m[0m ipv6_cidr_block_association_id                 = (known after apply)
+      [32m+[0m[0m ipv6_native                                    = false
+      [32m+[0m[0m map_public_ip_on_launch                        = false
+      [32m+[0m[0m owner_id                                       = (known after apply)
+      [32m+[0m[0m private_dns_hostname_type_on_launch            = (known after apply)
+      [32m+[0m[0m tags                                           = {
+          [32m+[0m[0m "Name"          = "diu-litellm-test-private-eu-central-1a"
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all                                       = {
+          [32m+[0m[0m "Name"          = "diu-litellm-test-private-eu-central-1a"
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m vpc_id                                         = (known after apply)
+    }
+
+[1m  # module.litellm.aws_subnet.private[1][0m will be created
+[0m  [32m+[0m[0m resource "aws_subnet" "private" {
+      [32m+[0m[0m arn                                            = (known after apply)
+      [32m+[0m[0m assign_ipv6_address_on_creation                = false
+      [32m+[0m[0m availability_zone                              = "eu-central-1b"
+      [32m+[0m[0m availability_zone_id                           = (known after apply)
+      [32m+[0m[0m cidr_block                                     = "10.40.11.0/24"
+      [32m+[0m[0m enable_dns64                                   = false
+      [32m+[0m[0m enable_resource_name_dns_a_record_on_launch    = false
+      [32m+[0m[0m enable_resource_name_dns_aaaa_record_on_launch = false
+      [32m+[0m[0m id                                             = (known after apply)
+      [32m+[0m[0m ipv6_cidr_block_association_id                 = (known after apply)
+      [32m+[0m[0m ipv6_native                                    = false
+      [32m+[0m[0m map_public_ip_on_launch                        = false
+      [32m+[0m[0m owner_id                                       = (known after apply)
+      [32m+[0m[0m private_dns_hostname_type_on_launch            = (known after apply)
+      [32m+[0m[0m tags                                           = {
+          [32m+[0m[0m "Name"          = "diu-litellm-test-private-eu-central-1b"
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all                                       = {
+          [32m+[0m[0m "Name"          = "diu-litellm-test-private-eu-central-1b"
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m vpc_id                                         = (known after apply)
+    }
+
+[1m  # module.litellm.aws_subnet.public[0][0m will be created
+[0m  [32m+[0m[0m resource "aws_subnet" "public" {
+      [32m+[0m[0m arn                                            = (known after apply)
+      [32m+[0m[0m assign_ipv6_address_on_creation                = false
+      [32m+[0m[0m availability_zone                              = "eu-central-1a"
+      [32m+[0m[0m availability_zone_id                           = (known after apply)
+      [32m+[0m[0m cidr_block                                     = "10.40.0.0/24"
+      [32m+[0m[0m enable_dns64                                   = false
+      [32m+[0m[0m enable_resource_name_dns_a_record_on_launch    = false
+      [32m+[0m[0m enable_resource_name_dns_aaaa_record_on_launch = false
+      [32m+[0m[0m id                                             = (known after apply)
+      [32m+[0m[0m ipv6_cidr_block_association_id                 = (known after apply)
+      [32m+[0m[0m ipv6_native                                    = false
+      [32m+[0m[0m map_public_ip_on_launch                        = true
+      [32m+[0m[0m owner_id                                       = (known after apply)
+      [32m+[0m[0m private_dns_hostname_type_on_launch            = (known after apply)
+      [32m+[0m[0m tags                                           = {
+          [32m+[0m[0m "Name"          = "diu-litellm-test-public-eu-central-1a"
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all                                       = {
+          [32m+[0m[0m "Name"          = "diu-litellm-test-public-eu-central-1a"
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m vpc_id                                         = (known after apply)
+    }
+
+[1m  # module.litellm.aws_subnet.public[1][0m will be created
+[0m  [32m+[0m[0m resource "aws_subnet" "public" {
+      [32m+[0m[0m arn                                            = (known after apply)
+      [32m+[0m[0m assign_ipv6_address_on_creation                = false
+      [32m+[0m[0m availability_zone                              = "eu-central-1b"
+      [32m+[0m[0m availability_zone_id                           = (known after apply)
+      [32m+[0m[0m cidr_block                                     = "10.40.1.0/24"
+      [32m+[0m[0m enable_dns64                                   = false
+      [32m+[0m[0m enable_resource_name_dns_a_record_on_launch    = false
+      [32m+[0m[0m enable_resource_name_dns_aaaa_record_on_launch = false
+      [32m+[0m[0m id                                             = (known after apply)
+      [32m+[0m[0m ipv6_cidr_block_association_id                 = (known after apply)
+      [32m+[0m[0m ipv6_native                                    = false
+      [32m+[0m[0m map_public_ip_on_launch                        = true
+      [32m+[0m[0m owner_id                                       = (known after apply)
+      [32m+[0m[0m private_dns_hostname_type_on_launch            = (known after apply)
+      [32m+[0m[0m tags                                           = {
+          [32m+[0m[0m "Name"          = "diu-litellm-test-public-eu-central-1b"
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all                                       = {
+          [32m+[0m[0m "Name"          = "diu-litellm-test-public-eu-central-1b"
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m vpc_id                                         = (known after apply)
+    }
+
+[1m  # module.litellm.aws_vpc.this[0][0m will be created
+[0m  [32m+[0m[0m resource "aws_vpc" "this" {
+      [32m+[0m[0m arn                                  = (known after apply)
+      [32m+[0m[0m cidr_block                           = "10.40.0.0/16"
+      [32m+[0m[0m default_network_acl_id               = (known after apply)
+      [32m+[0m[0m default_route_table_id               = (known after apply)
+      [32m+[0m[0m default_security_group_id            = (known after apply)
+      [32m+[0m[0m dhcp_options_id                      = (known after apply)
+      [32m+[0m[0m enable_dns_hostnames                 = true
+      [32m+[0m[0m enable_dns_support                   = true
+      [32m+[0m[0m enable_network_address_usage_metrics = (known after apply)
+      [32m+[0m[0m id                                   = (known after apply)
+      [32m+[0m[0m instance_tenancy                     = "default"
+      [32m+[0m[0m ipv6_association_id                  = (known after apply)
+      [32m+[0m[0m ipv6_cidr_block                      = (known after apply)
+      [32m+[0m[0m ipv6_cidr_block_network_border_group = (known after apply)
+      [32m+[0m[0m main_route_table_id                  = (known after apply)
+      [32m+[0m[0m owner_id                             = (known after apply)
+      [32m+[0m[0m tags                                 = {
+          [32m+[0m[0m "Name"          = "diu-litellm-test"
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+      [32m+[0m[0m tags_all                             = {
+          [32m+[0m[0m "Name"          = "diu-litellm-test"
+          [32m+[0m[0m "litellm:stack" = "diu-litellm-test"
+          [32m+[0m[0m "managed-by"    = "terraform"
+        }
+    }
+
+[1m  # module.litellm.random_id.s3_suffix[0m will be created
+[0m  [32m+[0m[0m resource "random_id" "s3_suffix" {
+      [32m+[0m[0m b64_std     = (known after apply)
+      [32m+[0m[0m b64_url     = (known after apply)
+      [32m+[0m[0m byte_length = 4
+      [32m+[0m[0m dec         = (known after apply)
+      [32m+[0m[0m hex         = (known after apply)
+      [32m+[0m[0m id          = (known after apply)
+    }
+
+[1m  # module.litellm.random_password.master_key[0m will be created
+[0m  [32m+[0m[0m resource "random_password" "master_key" {
+      [32m+[0m[0m bcrypt_hash = (sensitive value)
+      [32m+[0m[0m id          = (known after apply)
+      [32m+[0m[0m length      = 48
+      [32m+[0m[0m lower       = true
+      [32m+[0m[0m min_lower   = 4
+      [32m+[0m[0m min_numeric = 4
+      [32m+[0m[0m min_special = 0
+      [32m+[0m[0m min_upper   = 4
+      [32m+[0m[0m number      = true
+      [32m+[0m[0m numeric     = true
+      [32m+[0m[0m result      = (sensitive value)
+      [32m+[0m[0m special     = false
+      [32m+[0m[0m upper       = true
+    }
+
+[1m  # module.litellm.terraform_data.migration[0][0m will be created
+[0m  [32m+[0m[0m resource "terraform_data" "migration" {
+      [32m+[0m[0m id               = (known after apply)
+      [32m+[0m[0m triggers_replace = {
+          [32m+[0m[0m bootstrap_id      = ""
+          [32m+[0m[0m task_def_revision = (known after apply)
+        }
+    }
+
+[1mPlan:[0m [0m87 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  [32m+[0m[0m alb_dns_name                  = (known after apply)
+  [32m+[0m[0m alb_url                       = (known after apply)
+  [32m+[0m[0m app_db_credentials_secret_arn = (known after apply)
+  [32m+[0m[0m app_db_endpoint               = (known after apply)
+  [32m+[0m[0m ecs_cluster                   = "diu-litellm-test"
+  [32m+[0m[0m master_key_secret_arn         = (known after apply)
+  [32m+[0m[0m migration_run_command         = (known after apply)
+  [32m+[0m[0m private_subnet_ids            = [
+      [32m+[0m[0m (known after apply),
+      [32m+[0m[0m (known after apply),
+    ]
+  [32m+[0m[0m redis_endpoint                = (known after apply)
+  [32m+[0m[0m s3_bucket                     = (known after apply)
+  [32m+[0m[0m task_security_group_id        = (known after apply)
+  [32m+[0m[0m vpc_id                        = (known after apply)

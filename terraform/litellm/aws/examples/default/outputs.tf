@@ -4,8 +4,13 @@ output "alb_dns_name" {
 }
 
 output "alb_url" {
-  description = "Proxy URL. Dashboard at /, API at /v1/*."
+  description = "Proxy URL over the raw ALB hostname. Dashboard at /, API at /v1/*. Still valid over HTTPS once TLS is on, but doesn't reflect custom_domain_url below — see Adding TLS.md's known limitation."
   value       = module.litellm.alb_url
+}
+
+output "custom_domain_url" {
+  description = "Proxy URL over the custom domain (see Adding TLS.md). Dashboard at /, API at /v1/*."
+  value       = "https://${aws_route53_record.litellm.name}"
 }
 
 output "ecs_cluster" {
@@ -23,14 +28,14 @@ output "task_security_group_id" {
   value       = module.litellm.task_security_group_id
 }
 
-output "aurora_writer_endpoint" {
-  description = "Aurora writer endpoint."
-  value       = module.litellm.aurora_writer_endpoint
+output "private_subnet_ids" {
+  description = "Private subnet IDs the stack runs in."
+  value       = module.litellm.private_subnet_ids
 }
 
-output "aurora_reader_endpoint" {
-  description = "Aurora reader endpoint."
-  value       = module.litellm.aurora_reader_endpoint
+output "app_db_endpoint" {
+  description = "Standalone Postgres endpoint (host:port). Replaces Aurora for this stack — see main.tf."
+  value       = "${aws_db_instance.app.address}:${aws_db_instance.app.port}"
 }
 
 output "redis_endpoint" {
@@ -48,14 +53,9 @@ output "master_key_secret_arn" {
   value       = module.litellm.master_key_secret_arn
 }
 
-output "db_master_password_secret_arn" {
-  description = "Secrets Manager ARN holding the Aurora master credentials (bootstrap-only)."
-  value       = module.litellm.db_master_password_secret_arn
-}
-
-output "db_bootstrap_sql" {
-  description = "Run once as the master DB user to create the IAM-authed app user."
-  value       = module.litellm.db_bootstrap_sql
+output "app_db_credentials_secret_arn" {
+  description = "Secrets Manager ARN holding the standalone Postgres credentials (break-glass only — the app connects via database_url, wired directly into its own secret by the module)."
+  value       = aws_secretsmanager_secret.app_db_credentials.arn
 }
 
 output "migration_run_command" {

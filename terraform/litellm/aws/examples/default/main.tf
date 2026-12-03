@@ -74,7 +74,7 @@ module "litellm" {
 # The module's task role (assumed by the running container) has no Bedrock
 # permissions by default, see ../../iam.tf. Anthropic is wildcarded under the
 # EU inference-profile prefix (matching the wildcard proxy_config entry in
-# terraform.tfvars), OpenAI GPT under the global.* prefix, Nova under the EU
+# terraform.tfvars), OpenAI GPT and Amazon Ergo under the global.* prefix, Nova under the EU
 # inference-profile prefix, and GPT-OSS / Qwen
 # are on-demand foundation models. The foundation-model ARN is needed
 # alongside each inference-profile ARN because Bedrock checks both. For
@@ -90,6 +90,8 @@ data "aws_iam_policy_document" "bedrock_invoke" {
       "arn:aws:bedrock:*::foundation-model/anthropic.*",
       "arn:aws:bedrock:eu-central-1:930853316446:inference-profile/global.openai.*",
       "arn:aws:bedrock:*::foundation-model/openai.*",
+      "arn:aws:bedrock:eu-central-1:930853316446:inference-profile/global.amazon.ergo-*",
+      "arn:aws:bedrock:*::foundation-model/amazon.ergo-*",
       "arn:aws:bedrock:eu-central-1:930853316446:inference-profile/eu.amazon.nova-*",
       "arn:aws:bedrock:*::foundation-model/amazon.nova-*",
       "arn:aws:bedrock:eu-central-1::foundation-model/qwen.qwen3-coder-30b-a3b-v1:0",

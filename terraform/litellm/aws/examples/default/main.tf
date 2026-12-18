@@ -180,10 +180,11 @@ resource "aws_db_instance" "app" {
   publicly_accessible    = false
   multi_az               = false
 
-  backup_retention_period = 1
-  apply_immediately       = true
-  skip_final_snapshot     = var.skip_final_snapshot
-  deletion_protection     = false
+  backup_retention_period   = 1
+  apply_immediately         = true
+  skip_final_snapshot       = var.skip_final_snapshot
+  final_snapshot_identifier = var.skip_final_snapshot ? null : "${var.tenant}-litellm-${var.env}-app-db-final"
+  deletion_protection       = false
 
   tags = {
     "litellm:stack" = "${var.tenant}-litellm-${var.env}"

@@ -131,6 +131,7 @@ compatibility-matrix.json
 *.tfstate.backup
 # Plan files can also contain sensitive values (variables in plaintext).
 *.tfplan
+terraform/**/tfplan*
 # User-specific variable inputs — example files (terraform.tfvars.example) are
 # tracked because they end in .example, which doesn't match the glob below.
 *.tfvars
